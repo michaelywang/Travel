@@ -1,0 +1,1649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deep-Dive Trip Planning · Iceland + Japan 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d1117;
+  --panel:#161b22;
+  --panel2:#1c2128;
+  --border:#30363d;
+  --text:#e6edf3;
+  --text2:#8b949e;
+  --text3:#6e7681;
+  --gold:#f0a500;
+  --gold2:#fbbf24;
+  --ice:#58a6ff;
+  --ice2:#79c0ff;
+  --green:#3fb950;
+  --green2:#56d364;
+  --red:#f85149;
+  --orange:#d29922;
+  --purple:#bc8cff;
+  --teal:#39d353;
+  --r:12px;
+  --r2:8px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;font-size:14px;line-height:1.7}
+
+/* NAV TABS */
+.tab-nav{position:sticky;top:0;z-index:100;background:rgba(13,17,23,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);display:flex;gap:0;overflow-x:auto}
+.tab-btn{padding:16px 24px;font-size:13px;font-weight:500;cursor:pointer;border:none;background:transparent;color:var(--text2);transition:.2s;white-space:nowrap;border-bottom:2px solid transparent}
+.tab-btn:hover{color:var(--text);background:rgba(255,255,255,.04)}
+.tab-btn.active{color:var(--gold);border-bottom-color:var(--gold);background:rgba(240,165,0,.06)}
+.tab-section{display:none}
+.tab-section.active{display:block}
+
+/* HERO */
+.hero{padding:64px 40px 48px;text-align:center;background:linear-gradient(180deg,rgba(88,166,255,.06) 0%,transparent 100%);border-bottom:1px solid var(--border);position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%2358a6ff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(88,166,255,.1);border:1px solid rgba(88,166,255,.3);border-radius:100px;padding:5px 14px;font-size:11px;font-family:'JetBrains Mono',monospace;letter-spacing:1px;color:var(--ice2);margin-bottom:20px}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(32px,5vw,60px);font-weight:400;line-height:1.15;margin-bottom:14px}
+.hero h1 em{font-style:italic;color:var(--gold)}
+.hero-sub{color:var(--text2);max-width:580px;margin:0 auto 28px;font-size:15px}
+.hero-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chip{background:var(--panel2);border:1px solid var(--border);border-radius:6px;padding:4px 12px;font-size:12px;color:var(--text2)}
+.chip.blue{border-color:rgba(88,166,255,.4);color:var(--ice2);background:rgba(88,166,255,.08)}
+.chip.gold{border-color:rgba(240,165,0,.4);color:var(--gold2);background:rgba(240,165,0,.08)}
+.chip.green{border-color:rgba(63,185,80,.4);color:var(--green2);background:rgba(63,185,80,.08)}
+
+/* LAYOUT */
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px 80px}
+.page-title{padding:40px 0 28px;border-bottom:1px solid var(--border);margin-bottom:32px}
+.page-title .eyebrow{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.page-title h2{font-family:'Playfair Display',serif;font-size:clamp(24px,3.5vw,40px);font-weight:400}
+.page-title p{color:var(--text2);margin-top:8px;font-size:14px;max-width:700px}
+
+/* CARDS */
+.card{background:var(--panel);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;margin-bottom:20px}
+.card-header{padding:20px 24px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px}
+.card-header .emoji{font-size:22px;flex-shrink:0}
+.card-header-text h3{font-size:15px;font-weight:600;margin-bottom:2px}
+.card-header-text p{font-size:12px;color:var(--text2)}
+.card-body{padding:20px 24px}
+
+/* GRID */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+@media(max-width:800px){.grid2,.grid3{grid-template-columns:1fr}}
+.grid-main{display:grid;grid-template-columns:1fr 360px;gap:24px;align-items:start}
+@media(max-width:900px){.grid-main{grid-template-columns:1fr}}
+
+/* STAT BLOCKS */
+.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin-bottom:24px}
+.stat{background:var(--panel2);border:1px solid var(--border);border-radius:var(--r2);padding:16px;text-align:center}
+.stat-val{font-size:22px;font-weight:600;font-family:'JetBrains Mono',monospace;color:var(--gold2);margin-bottom:4px}
+.stat-label{font-size:11px;color:var(--text2);text-transform:uppercase;letter-spacing:1px}
+
+/* FLIGHT CARD */
+.flight{background:var(--panel2);border:1px solid var(--border);border-radius:var(--r2);padding:16px 20px;margin-bottom:12px;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}
+.flight-airline{display:flex;align-items:center;gap:10px}
+.airline-logo{width:32px;height:32px;background:var(--panel);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:14px;border:1px solid var(--border)}
+.airline-name{font-weight:600;font-size:14px}
+.airline-detail{font-size:12px;color:var(--text2);margin-top:2px}
+.flight-route{display:flex;align-items:center;gap:12px;font-size:13px}
+.route-city{font-weight:600}
+.route-arrow{color:var(--text3)}
+.route-time{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--text2)}
+.flight-price{text-align:right}
+.price-main{font-family:'JetBrains Mono',monospace;font-size:18px;font-weight:500;color:var(--green2)}
+.price-sub{font-size:11px;color:var(--text2)}
+.rec-badge{display:inline-block;background:rgba(63,185,80,.15);border:1px solid var(--green);color:var(--green2);border-radius:4px;padding:2px 8px;font-size:10px;font-weight:600;margin-top:4px;text-transform:uppercase;letter-spacing:0.5px}
+
+/* HOTEL CARD */
+.hotel-list{display:flex;flex-direction:column;gap:12px}
+.hotel{background:var(--panel2);border:1px solid var(--border);border-radius:var(--r2);padding:16px 18px}
+.hotel-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;gap:12px;flex-wrap:wrap}
+.hotel-name{font-weight:600;font-size:14px;margin-bottom:2px}
+.hotel-location{font-size:12px;color:var(--text2)}
+.hotel-price{font-family:'JetBrains Mono',monospace;font-size:14px;color:var(--gold2);white-space:nowrap}
+.hotel-price small{font-size:10px;color:var(--text2)}
+.hotel-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.htag{background:var(--panel);border:1px solid var(--border);border-radius:4px;padding:2px 8px;font-size:11px;color:var(--text2)}
+.htag.rec{border-color:rgba(240,165,0,.4);color:var(--gold2);background:rgba(240,165,0,.06)}
+.htag.veg{border-color:rgba(63,185,80,.4);color:var(--green2);background:rgba(63,185,80,.06)}
+.htag.acc{border-color:rgba(188,140,255,.4);color:var(--purple);background:rgba(188,140,255,.06)}
+.hotel-note{font-size:12px;color:var(--text2);margin-top:8px;line-height:1.5;padding-top:8px;border-top:1px solid var(--border)}
+.stars{color:var(--gold)}
+
+/* ITINERARY */
+.timeline{position:relative;padding-left:28px;border-left:2px solid var(--border)}
+.tl-item{position:relative;margin-bottom:0}
+.tl-item::before{content:'';position:absolute;left:-34px;top:20px;width:10px;height:10px;border-radius:50%;background:var(--panel);border:2px solid var(--border)}
+.tl-item.active::before{background:var(--gold);border-color:var(--gold)}
+.tl-item.highlight::before{background:var(--ice);border-color:var(--ice)}
+.tl-day{background:var(--panel2);border:1px solid var(--border);border-radius:var(--r2);padding:14px 18px;margin-bottom:10px}
+.tl-day:hover{border-color:rgba(240,165,0,.3);background:rgba(240,165,0,.02)}
+.tl-day-header{display:grid;grid-template-columns:80px 1fr auto;gap:12px;align-items:center;margin-bottom:6px}
+.tl-date{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--gold);font-weight:500}
+.tl-title{font-weight:600;font-size:14px}
+.tl-drive{font-size:11px;color:var(--text2);background:var(--panel);border:1px solid var(--border);border-radius:4px;padding:2px 8px;white-space:nowrap}
+.tl-desc{font-size:13px;color:var(--text2);line-height:1.6}
+.tl-highlights{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.th{background:rgba(88,166,255,.08);border:1px solid rgba(88,166,255,.2);color:var(--ice2);border-radius:4px;padding:2px 8px;font-size:11px}
+
+/* COST TABLE */
+.cost-table{width:100%;border-collapse:collapse;margin-top:4px}
+.cost-table tr{border-bottom:1px solid var(--border)}
+.cost-table tr:last-child{border-bottom:none}
+.cost-table td{padding:10px 12px;font-size:13px}
+.cost-table td:first-child{color:var(--text2)}
+.cost-table td:last-child{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--text);text-align:right}
+.cost-table .subtotal td{color:var(--text);font-weight:600;border-top:2px solid var(--border)}
+.cost-table .total td{color:var(--gold2);font-weight:600;font-size:14px;border-top:2px solid var(--gold)}
+.cost-table td.pp{font-size:11px;color:var(--text2)}
+
+/* CHECKLIST */
+.checklist{list-style:none}
+.check-item{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--border);align-items:flex-start}
+.check-item:last-child{border-bottom:none}
+.check-box{width:20px;height:20px;border:2px solid var(--border);border-radius:4px;flex-shrink:0;margin-top:2px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:.15s}
+.check-box:hover{border-color:var(--gold)}
+.check-content{flex:1}
+.check-title{font-weight:600;font-size:14px;margin-bottom:3px}
+.check-desc{font-size:12px;color:var(--text2);line-height:1.5}
+.check-urgency{display:inline-block;border-radius:4px;padding:1px 7px;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-left:8px}
+.urg-now{background:rgba(248,81,73,.15);color:var(--red);border:1px solid rgba(248,81,73,.3)}
+.urg-soon{background:rgba(210,153,34,.15);color:var(--orange);border:1px solid rgba(210,153,34,.3)}
+.urg-month{background:rgba(88,166,255,.1);color:var(--ice2);border:1px solid rgba(88,166,255,.25)}
+.urg-pre{background:rgba(63,185,80,.1);color:var(--green2);border:1px solid rgba(63,185,80,.25)}
+.check-link{display:inline-flex;align-items:center;gap:4px;color:var(--ice2);text-decoration:none;font-size:12px;margin-top:4px;background:rgba(88,166,255,.08);border:1px solid rgba(88,166,255,.2);border-radius:4px;padding:3px 10px}
+.check-link:hover{background:rgba(88,166,255,.15)}
+
+/* MAP LEGEND */
+.map-legend{background:var(--panel2);border:1px solid var(--border);border-radius:var(--r);padding:20px 24px;margin-bottom:20px}
+.map-stop{display:grid;grid-template-columns:40px 1fr auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--border)}
+.map-stop:last-child{border-bottom:none}
+.stop-num{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0}
+.s-blue{background:rgba(88,166,255,.15);color:var(--ice2);border:2px solid rgba(88,166,255,.4)}
+.s-gold{background:rgba(240,165,0,.15);color:var(--gold2);border:2px solid rgba(240,165,0,.4)}
+.s-purple{background:rgba(188,140,255,.15);color:var(--purple);border:2px solid rgba(188,140,255,.4)}
+.s-green{background:rgba(63,185,80,.15);color:var(--green2);border:2px solid rgba(63,185,80,.4)}
+.stop-name{font-weight:600;font-size:13px;margin-bottom:2px}
+.stop-sub{font-size:12px;color:var(--text2)}
+.stop-night{font-size:11px;color:var(--text3);background:var(--panel);border:1px solid var(--border);border-radius:4px;padding:2px 8px;white-space:nowrap}
+
+/* TAGS */
+.tag{display:inline-block;border-radius:4px;padding:2px 8px;font-size:11px;font-weight:500;margin:2px 2px 2px 0}
+.tag-blue{background:rgba(88,166,255,.1);color:var(--ice2);border:1px solid rgba(88,166,255,.2)}
+.tag-green{background:rgba(63,185,80,.1);color:var(--green2);border:1px solid rgba(63,185,80,.2)}
+.tag-gold{background:rgba(240,165,0,.1);color:var(--gold2);border:1px solid rgba(240,165,0,.2)}
+.tag-red{background:rgba(248,81,73,.1);color:var(--red);border:1px solid rgba(248,81,73,.2)}
+.tag-purple{background:rgba(188,140,255,.1);color:var(--purple);border:1px solid rgba(188,140,255,.2)}
+
+/* ADVISORY */
+.advisory{border-radius:var(--r2);padding:14px 18px;margin-bottom:16px;display:flex;gap:12px;align-items:flex-start}
+.advisory.l1{background:rgba(63,185,80,.06);border:1px solid rgba(63,185,80,.2)}
+.advisory.l2{background:rgba(210,153,34,.06);border:1px solid rgba(210,153,34,.2)}
+.advisory.warn{background:rgba(248,81,73,.06);border:1px solid rgba(248,81,73,.2)}
+.advisory.info{background:rgba(88,166,255,.06);border:1px solid rgba(88,166,255,.2)}
+.advisory-icon{font-size:20px;flex-shrink:0}
+.advisory-body p{font-size:13px;color:var(--text2);margin-top:4px;line-height:1.5}
+.advisory-body strong{color:var(--text)}
+
+/* TOUR CARDS */
+.tour{background:var(--panel2);border:1px solid var(--border);border-radius:var(--r2);padding:16px 18px;margin-bottom:10px}
+.tour-header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.tour-name{font-weight:600;font-size:13px}
+.tour-price{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--gold2)}
+.tour-meta{display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.tour-desc{font-size:12px;color:var(--text2);line-height:1.5}
+.tour-provider{font-size:11px;color:var(--text3);margin-top:6px}
+
+/* SECTION DIVIDER */
+.s-div{padding:48px 0 0}
+.s-div-inner{border-top:1px solid var(--border);padding-top:32px}
+.s-label{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--text3);margin-bottom:6px}
+.s-heading{font-family:'Playfair Display',serif;font-size:clamp(20px,3vw,28px);font-weight:400;margin-bottom:8px}
+.s-sub{font-size:13px;color:var(--text2);max-width:680px}
+
+/* VEG BOX */
+.veg-box{background:rgba(63,185,80,.04);border:1px solid rgba(63,185,80,.2);border-radius:var(--r2);padding:16px 18px;margin-bottom:16px}
+.veg-box h4{font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--green2);margin-bottom:8px}
+.veg-box p,.veg-box li{font-size:13px;color:var(--text2);line-height:1.6}
+.veg-box ul{padding-left:16px}
+
+/* JAPAN SECTION */
+.jp-card{background:var(--panel);border:1px solid var(--border);border-radius:var(--r);padding:28px;margin-bottom:20px}
+.jp-card-header{display:flex;align-items:center;gap:16px;margin-bottom:20px;padding-bottom:20px;border-bottom:1px solid var(--border)}
+.jp-icon{width:56px;height:56px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0}
+.jp-icon.pokemon{background:linear-gradient(135deg,#fee2e2,#fecaca)}
+.jp-icon.stationery{background:linear-gradient(135deg,#ede9fe,#ddd6fe)}
+.jp-icon.hokkaido{background:linear-gradient(135deg,#e0f2fe,#bae6fd)}
+.jp-icon.taiwan{background:linear-gradient(135deg,#d1fae5,#a7f3d0)}
+.jp-card-title{font-family:'Playfair Display',serif;font-size:22px;font-weight:400;margin-bottom:4px}
+.jp-card-sub{font-size:13px;color:var(--text2)}
+
+/* WINDOW CARD */
+.window-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:24px}
+.wcard{background:var(--panel2);border:1px solid var(--border);border-radius:var(--r2);padding:16px}
+.wcard.best{border-color:rgba(240,165,0,.4);background:rgba(240,165,0,.04)}
+.wcard-label{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--text3);margin-bottom:6px}
+.wcard-dates{font-family:'Playfair Display',serif;font-size:18px;margin-bottom:4px;color:var(--gold2)}
+.wcard-pto{font-size:12px;color:var(--text2);margin-bottom:8px}
+.wcard-best{font-size:11px;color:var(--gold);font-weight:600}
+
+/* PROGRESS BAR */
+#pb{position:fixed;top:0;left:0;height:2px;background:var(--gold);width:0;z-index:999;transition:width .1s}
+
+/* BOOKING BOX */
+.booking-box{background:rgba(88,166,255,.04);border:1px solid rgba(88,166,255,.2);border-radius:var(--r2);padding:16px 18px;margin-top:12px}
+.booking-box h4{font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--ice2);margin-bottom:10px}
+.booking-row{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.05);gap:12px;flex-wrap:wrap}
+.booking-row:last-child{border-bottom:none}
+.booking-name{font-size:13px;font-weight:500}
+.booking-link{color:var(--ice2);text-decoration:none;font-size:12px;background:rgba(88,166,255,.1);border:1px solid rgba(88,166,255,.2);border-radius:4px;padding:3px 10px;display:inline-flex;align-items:center;gap:4px}
+.booking-link:hover{background:rgba(88,166,255,.2)}
+.booking-note{font-size:11px;color:var(--text3);width:100%}
+
+/* NOTE BOX */
+.note{border-radius:var(--r2);padding:14px 16px;margin:12px 0;font-size:13px;line-height:1.5}
+.note.warn{background:rgba(210,153,34,.06);border:1px solid rgba(210,153,34,.25);color:var(--text2)}
+.note.warn strong{color:var(--orange)}
+.note.info{background:rgba(88,166,255,.06);border:1px solid rgba(88,166,255,.2);color:var(--text2)}
+.note.info strong{color:var(--ice2)}
+.note.tip{background:rgba(63,185,80,.05);border:1px solid rgba(63,185,80,.2);color:var(--text2)}
+.note.tip strong{color:var(--green2)}
+.note.critical{background:rgba(248,81,73,.06);border:1px solid rgba(248,81,73,.25);color:var(--text2)}
+.note.critical strong{color:var(--red)}
+
+/* RESPONSIVE */
+@media(max-width:700px){
+  .wrap{padding:0 16px 60px}
+  .hero{padding:40px 20px 36px}
+  .tab-btn{padding:14px 16px;font-size:12px}
+  .tl-day-header{grid-template-columns:1fr}
+  .tl-drive{display:none}
+}
+
+/* PRICE PILL */
+.pp-strip{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.pp-item{background:var(--panel2);border:1px solid var(--border);border-radius:6px;padding:10px 14px;min-width:130px;text-align:center}
+.pp-label{font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px}
+.pp-val{font-family:'JetBrains Mono',monospace;font-size:16px;font-weight:500;color:var(--gold2)}
+.pp-note{font-size:10px;color:var(--text3);margin-top:2px}
+</style>
+</head>
+<body>
+<div id="pb"></div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-tag">⚡ DEEP DIVE PLANNING GUIDE · MARCH 2026</div>
+  <h1>Iceland &amp; <em>Japan</em><br>2026 Action Plan</h1>
+  <p class="hero-sub">Trip 1: Iceland Ring Road + Highlands · May 22 – June 1<br>Trip 2: Tokyo + Hokkaido + Taiwan · Late 2026</p>
+  <div class="hero-chips">
+    <span class="chip blue">✈ EWR→KEF Direct · Icelandair/United</span>
+    <span class="chip gold">🗓 Window A · Memorial Day</span>
+    <span class="chip green">🚗 Toyota Land Cruiser 7-Seater</span>
+    <span class="chip">5 Travelers · 2 Seniors · 3 Adults</span>
+    <span class="chip">2 Vegetarians</span>
+    <span class="chip blue">Japan: PokéPark Kanto + Itoya Ginza</span>
+  </div>
+</div>
+
+<!-- TAB NAV -->
+<div class="tab-nav">
+  <button class="tab-btn active" onclick="showTab('iceland-overview')">🗺 Iceland Overview</button>
+  <button class="tab-btn" onclick="showTab('iceland-flights')">✈ Flights</button>
+  <button class="tab-btn" onclick="showTab('iceland-car')">🚗 Car Rental</button>
+  <button class="tab-btn" onclick="showTab('iceland-itinerary')">📅 Full Itinerary</button>
+  <button class="tab-btn" onclick="showTab('iceland-hotels')">🏨 Hotels</button>
+  <button class="tab-btn" onclick="showTab('iceland-tours')">🎯 Tours & Attractions</button>
+  <button class="tab-btn" onclick="showTab('iceland-costs')">💰 Costs</button>
+  <button class="tab-btn" onclick="showTab('japan')">🗾 Japan + Taiwan</button>
+  <button class="tab-btn" onclick="showTab('checklist')">✅ Action Checklist</button>
+</div>
+
+<!-- ==================== ICELAND OVERVIEW ==================== -->
+<div id="tab-iceland-overview" class="tab-section active">
+<div class="wrap">
+<div class="page-title">
+  <div class="eyebrow">Trip 01 of 02</div>
+  <h2>Iceland: Ring Road + Highlands + Snæfellsnes</h2>
+  <p>May 22 – June 1, 2026 (Window A) · 11 days · 10 nights · Memorial Day weekend maximizes free days</p>
+</div>
+
+<div class="stat-row">
+  <div class="stat"><div class="stat-val">11</div><div class="stat-label">Total Days</div></div>
+  <div class="stat"><div class="stat-val">4–5</div><div class="stat-label">PTO Days Used</div></div>
+  <div class="stat"><div class="stat-val">22h</div><div class="stat-label">Daylight (June 1)</div></div>
+  <div class="stat"><div class="stat-val">L1</div><div class="stat-label">🟢 US Advisory</div></div>
+  <div class="stat"><div class="stat-val">0</div><div class="stat-label">Visas Needed</div></div>
+  <div class="stat"><div class="stat-val">~$17K</div><div class="stat-label">Est. Total (5 pax)</div></div>
+</div>
+
+<div class="grid-main">
+<div>
+  <!-- ROUTE MAP LEGEND -->
+  <div class="s-div"><div class="s-div-inner">
+    <div class="s-label">Route Overview</div>
+    <div class="s-heading">Clockwise Ring Road + Highlands</div>
+    <div class="s-sub">Starting and ending at Keflavík Airport. 9 overnight stops covering the South Coast, Glacier Lagoon, East Fjords entry, Highlands, and Snæfellsnes Peninsula.</div>
+  </div></div>
+
+  <div class="map-legend" style="margin-top:20px">
+    <div class="map-stop"><div class="stop-num s-gold">✈</div><div><div class="stop-name">Keflavík Airport (KEF)</div><div class="stop-sub">Arrive Sat May 23 · Pick up Land Cruiser · Drive to Reykjavik</div></div><div class="stop-night"></div></div>
+    <div class="map-stop"><div class="stop-num s-blue">1</div><div><div class="stop-name">Reykjavik</div><div class="stop-sub">Golden Circle · Hallgrímskirkja · Vegetarian dining</div></div><div class="stop-night">Night 1–2</div></div>
+    <div class="map-stop"><div class="stop-num s-blue">2</div><div><div class="stop-name">Vík í Mýrdal</div><div class="stop-sub">Seljalandsfoss · Skógafoss · Reynisfjara Black Sand Beach</div></div><div class="stop-night">Night 3</div></div>
+    <div class="map-stop"><div class="stop-num s-blue">3</div><div><div class="stop-name">Höfn / Jökulsárlón</div><div class="stop-sub">Glacier Lagoon · Diamond Beach · Memorial Day</div></div><div class="stop-night">Night 4</div></div>
+    <div class="map-stop"><div class="stop-num s-purple">4</div><div><div class="stop-name">Landmannalaugar (Highlands)</div><div class="stop-sub">Rhyolite mountains · Natural hot springs · F-road entry</div></div><div class="stop-night">Night 5</div></div>
+    <div class="map-stop"><div class="stop-num s-purple">5</div><div><div class="stop-name">Þórsmörk Valley</div><div class="stop-sub">Midnight Sun hike · Volcanic river valley · Highland pass</div></div><div class="stop-night">Night 6</div></div>
+    <div class="map-stop"><div class="stop-num s-blue">6</div><div><div class="stop-name">Snæfellsnes Peninsula</div><div class="stop-sub">Jules Verne glacier · Kirkjufell · Arnarstapi cliffs</div></div><div class="stop-night">Night 7–8</div></div>
+    <div class="map-stop"><div class="stop-num s-blue">7</div><div><div class="stop-name">Reykjavik (return)</div><div class="stop-sub">Museums · Outdoor pool · Last dinner · Farewell</div></div><div class="stop-night">Night 9</div></div>
+    <div class="map-stop"><div class="stop-num s-green">✅</div><div><div class="stop-name">Blue Lagoon → KEF Departure</div><div class="stop-sub">Morning soak → 20 min to airport → Evening flight home</div></div><div class="stop-night">Day 11</div></div>
+  </div>
+
+  <div class="advisory l1">
+    <div class="advisory-icon">🟢</div>
+    <div class="advisory-body"><strong>US State Dept Advisory: Level 1 — Normal Precautions.</strong><p>Iceland is consistently rated one of the world's safest countries. Zero travel concerns. No visa required (Schengen, but not EU). US passport valid for entry up to 90 days.</p></div>
+  </div>
+
+  <div class="advisory info">
+    <div class="advisory-icon">🌅</div>
+    <div class="advisory-body"><strong>Midnight Sun Window: May 22 – June 1 is perfect timing.</strong><p>Iceland gets 20–22 hours of daylight in late May/early June. The sun sets around 11:30 PM and rises before 3 AM. Your days are essentially limitless for exploring. Bring eye masks for sleeping — hotels provide blackout curtains but pack your own as backup.</p></div>
+  </div>
+
+  <div class="advisory warn">
+    <div class="advisory-icon">🌋</div>
+    <div class="advisory-body"><strong>Volcanic Activity Advisory — Grindavík / Reykjanes Peninsula.</strong><p>The Reykjanes Peninsula (location of the Blue Lagoon) has been experiencing ongoing volcanic activity since 2021. As of March 2026, the Blue Lagoon remains open and has only been affected by brief closures. <strong>Action:</strong> Monitor <a href="https://www.vedur.is" style="color:var(--ice2)">vedur.is</a> and <a href="https://www.bluelagoon.com" style="color:var(--ice2)">bluelagoon.com</a> status pages in the weeks before travel. Book Blue Lagoon with a refundable option or travel insurance that covers natural disaster closures. Have a "Plan B" (Secret Lagoon, Sky Lagoon) ready.</p></div>
+  </div>
+</div>
+
+<div>
+  <div class="s-div"><div class="s-div-inner">
+    <div class="s-label">Trip Fast Facts</div>
+  </div></div>
+  <div style="margin-top:20px">
+    <div class="card">
+      <div class="card-body">
+        <div style="margin-bottom:16px">
+          <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--text3);margin-bottom:6px">Group</div>
+          <div style="font-size:13px">2 seniors (67) + 3 adults (30s) · All speak Mandarin · 2 vegetarians</div>
+        </div>
+        <div style="margin-bottom:16px">
+          <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--text3);margin-bottom:6px">Dates</div>
+          <div style="font-size:13px">Depart <strong>Fri May 22</strong> EWR → Return <strong>Mon Jun 1</strong> EWR</div>
+        </div>
+        <div style="margin-bottom:16px">
+          <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--text3);margin-bottom:6px">Flights</div>
+          <div style="font-size:13px">Icelandair or United direct EWR↔KEF (~5h 40m) · Evening departure EWR</div>
+        </div>
+        <div style="margin-bottom:16px">
+          <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--text3);margin-bottom:6px">Vehicle</div>
+          <div style="font-size:13px">Toyota Land Cruiser 7-Seater · 4WD · F-road certified · Pick up at KEF</div>
+        </div>
+        <div style="margin-bottom:16px">
+          <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--text3);margin-bottom:6px">Hotels</div>
+          <div style="font-size:13px">3 rooms per night · Mix of 3-star hotels and quality guesthouses along route</div>
+        </div>
+        <div>
+          <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--text3);margin-bottom:6px">Language</div>
+          <div style="font-size:13px">English is universally spoken in Iceland's tourism industry — no language challenge whatsoever</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:12px">
+      <div class="card-header"><div class="emoji">🥦</div><div class="card-header-text"><h3>Vegetarian Situation</h3><p>For 2 vegetarians in the group</p></div></div>
+      <div class="card-body">
+        <div class="veg-box">
+          <h4>Reykjavik — Excellent</h4>
+          <p>The best veggie scene is in Reykjavik: <strong>Gló</strong> (100% plant-based, very popular, 3 locations), <strong>Skál!</strong> (creative Scandi vegetarian), <strong>Café Babalu</strong> (cozy café with veggie options), <strong>Kröst</strong> (hip bistro, strong veggie menu). Supermarkets (Bónus, Krónan) have excellent plant-based products.</p>
+        </div>
+        <div class="veg-box" style="margin-top:8px">
+          <h4>South Coast / Countryside — Manageable</h4>
+          <p>Hotel restaurants along the Ring Road always have a vegetarian option — typically a pasta, risotto, or vegetable soup. Call ahead to confirm for groups. Highlands huts (at Landmannalaugar): meals are simple and hearty — soup with bread is always vegetarian. Carry snacks in the car for gaps between towns.</p>
+        </div>
+        <div class="note tip" style="margin-top:0"><strong>Pro tip:</strong> Stop at a Bónus supermarket in Reykjavik to stock the car with snacks, fruit, bread, cheese, and protein bars before heading to the South Coast — there are long stretches with no grocery stores between Vík and Höfn.</div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:12px">
+      <div class="card-header"><div class="emoji">👴</div><div class="card-header-text"><h3>Senior Accessibility</h3><p>For 2 fit 67-year-olds</p></div></div>
+      <div class="card-body" style="font-size:13px;color:var(--text2)">
+        <p>Iceland is genuinely excellent for fit seniors. The Ring Road is paved and in excellent condition. Key considerations:</p>
+        <ul style="padding-left:16px;margin-top:8px;line-height:1.8">
+          <li><strong>Golden Circle</strong> — all flat, paved walkways. Easy.</li>
+          <li><strong>Waterfalls</strong> — gravel paths with some steps. Fine with good shoes.</li>
+          <li><strong>Jökulsárlón</strong> — flat. Boat tour is easy. No hiking needed.</li>
+          <li><strong>Landmannalaugar</strong> — seniors can enjoy the hot spring without hiking far. Others hike the rhyolite mountains. Split-activity days work well here.</li>
+          <li><strong>Snæfellsnes</strong> — Kirkjufell viewpoint is a short flat walk. Glacier visits have easy boardwalk options.</li>
+          <li><strong>Blue Lagoon</strong> — flat, warm, relaxing. Perfect senior experience.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- ==================== FLIGHTS ==================== -->
+<div id="tab-iceland-flights" class="tab-section">
+<div class="wrap">
+<div class="page-title">
+  <div class="eyebrow">Step 01 — Book First</div>
+  <h2>Flights: EWR ↔ Keflavík (KEF)</h2>
+  <p>Two airlines fly this route nonstop: Icelandair and United. Both depart EWR in the evening and arrive KEF early morning (local time).</p>
+</div>
+
+<div class="note critical"><strong>⚡ Book now.</strong> May 22 is only ~10 weeks away. Flights for 5 people on the same flight for this window will fill up — especially the day before Memorial Day weekend. Prices shown are current March 2026 estimates; act immediately.</div>
+
+<div class="s-div" style="padding-top:24px"><div class="s-div-inner">
+  <div class="s-label">Recommended Options</div>
+  <div class="s-heading">Outbound: EWR → KEF · Friday May 22</div>
+</div></div>
+
+<div style="margin-top:16px">
+  <div class="flight">
+    <div class="flight-airline">
+      <div class="airline-logo">🇮🇸</div>
+      <div><div class="airline-name">Icelandair</div><div class="airline-detail">Flight FI622 · Boeing 737 MAX 8 · Departs ~7:30 PM · Arrives ~6:10 AM (KEF, Sat May 23)</div></div>
+    </div>
+    <div class="flight-price">
+      <div class="price-main">~$420–550</div>
+      <div class="price-sub">per person RT · Economy</div>
+      <div><span class="rec-badge">✓ Recommended</span></div>
+    </div>
+  </div>
+  <div class="booking-box" style="margin-top:-4px;margin-bottom:16px;border-radius:0 0 8px 8px;border-top:none">
+    <h4>Book Icelandair Direct</h4>
+    <div class="booking-row"><span class="booking-name">Icelandair Official Site</span><a href="https://www.icelandair.com" class="booking-link" target="_blank">→ icelandair.com</a></div>
+    <div class="booking-row"><span class="booking-name">Compare on Google Flights</span><a href="https://www.google.com/flights?hl=en#flt=EWR.KEF.2026-05-22;c:USD;e:1;sd:1;t:f" class="booking-link" target="_blank">→ google.com/flights</a></div>
+    <div class="booking-row"><span class="booking-name">Book on Kayak</span><a href="https://www.kayak.com/flights/EWR-KEF/2026-05-22" class="booking-link" target="_blank">→ kayak.com</a></div>
+    <div class="booking-note">💡 Icelandair Saga Club members can earn miles. If any traveler has status, book on the airline directly. On Icelandair Economy, note: food and beverages are NOT complimentary — bring snacks or pay onboard (~$5–8/item).</div>
+  </div>
+
+  <div class="flight">
+    <div class="flight-airline">
+      <div class="airline-logo">🇺🇸</div>
+      <div><div class="airline-name">United Airlines</div><div class="airline-detail">Flight UA138 · Boeing 757 · Departs ~8:30 PM · Arrives ~7:15 AM (KEF, Sat May 23)</div></div>
+    </div>
+    <div class="flight-price">
+      <div class="price-main">~$480–640</div>
+      <div class="price-sub">per person RT · Economy</div>
+    </div>
+  </div>
+  <div class="booking-box" style="margin-top:-4px;margin-bottom:16px;border-radius:0 0 8px 8px;border-top:none">
+    <h4>Book United</h4>
+    <div class="booking-row"><span class="booking-name">United MileagePlus</span><a href="https://www.united.com" class="booking-link" target="_blank">→ united.com</a></div>
+    <div class="booking-note">💡 United includes a complimentary meal on this transatlantic route. Better if any travelers have United status or Chase Sapphire rewards. Boeing 757 is a wider aircraft than Icelandair's 737.</div>
+  </div>
+</div>
+
+<div class="s-div" style="padding-top:24px"><div class="s-div-inner">
+  <div class="s-label">Outbound: Return Flight</div>
+  <div class="s-heading">Return: KEF → EWR · Sunday May 31 (evening)</div>
+</div></div>
+<div style="margin-top:16px">
+  <p style="color:var(--text2);font-size:13px;margin-bottom:16px">The plan is Blue Lagoon in the morning, then evening departure KEF to arrive EWR Sunday night or early Monday June 1 (Memorial Day — no work). Icelandair's KEF departure is typically ~11 AM–2 PM, landing EWR ~1–4 PM.</p>
+  
+  <div class="flight">
+    <div class="flight-airline">
+      <div class="airline-logo">🇮🇸</div>
+      <div><div class="airline-name">Icelandair</div><div class="airline-detail">KEF → EWR · Sunday May 31 · Departs ~11:00 AM KEF · Arrives ~12:45 PM EWR</div></div>
+    </div>
+    <div class="flight-price">
+      <div class="price-main">Included in RT</div>
+      <div class="price-sub">Same RT booking</div>
+    </div>
+  </div>
+  <div class="note tip" style="margin-top:8px"><strong>⏰ Timing:</strong> Blue Lagoon opens at 7 AM in summer. Book the earliest time slot (7–8 AM), soak for 2–2.5 hours, then drive 20 min to KEF. Plenty of buffer for an 11 AM flight. Check-in closes 45 min before departure — arrive by 10:15 AM. Leave Blue Lagoon by 9:45 AM maximum.</div>
+</div>
+
+<div class="s-div" style="padding-top:24px"><div class="s-div-inner">
+  <div class="s-label">Cost Summary</div>
+  <div class="s-heading">Flight Cost Estimate · 5 Passengers</div>
+</div></div>
+<div class="pp-strip" style="margin-top:16px">
+  <div class="pp-item"><div class="pp-label">Budget Option</div><div class="pp-val">$2,100</div><div class="pp-note">5× $420 Icelandair economy</div></div>
+  <div class="pp-item"><div class="pp-label">Typical Price</div><div class="pp-val">$2,750</div><div class="pp-note">5× $550 mid-range</div></div>
+  <div class="pp-item"><div class="pp-label">Comfort Upgrade</div><div class="pp-val">$4,500</div><div class="pp-note">5× $900 business class</div></div>
+  <div class="pp-item"><div class="pp-label">Per person (economy)</div><div class="pp-val">$420–550</div><div class="pp-note">RT incl. taxes</div></div>
+</div>
+<div class="note info"><strong>💡 Business class consideration for seniors:</strong> The flight is ~5h 40m. For 67-year-olds, economy is fine — it's not a particularly long overnight flight. However, Icelandair's "Saga Business" class (lie-flat seats) starts at ~$1,400–1,800/person RT. It might be worth considering for the 2 seniors only, so they arrive refreshed. The 3 adults can sit economy and still all be on the same flight.</div>
+
+<div class="note warn" style="margin-top:8px"><strong>Luggage note:</strong> Iceland weather requires layers and waterproof gear. Plan for 1 checked bag per person (around $35–60 on Icelandair per bag, per direction). Factor ~$350–600 in baggage fees for 5 people. Some credit cards (Amex Platinum, Chase Sapphire Reserve) cover first checked bag — check before booking.</div>
+</div>
+</div>
+
+<!-- ==================== CAR RENTAL ==================== -->
+<div id="tab-iceland-car" class="tab-section">
+<div class="wrap">
+<div class="page-title">
+  <div class="eyebrow">Step 02 — Book Immediately After Flights</div>
+  <h2>Car Rental: Toyota Land Cruiser 7-Seater</h2>
+  <p>One vehicle for 5 people. Must be 4WD and F-road certified for Landmannalaugar access.</p>
+</div>
+
+<div class="note critical"><strong>🚗 Book this immediately after booking flights.</strong> 7-seater 4WD vehicles are limited in Iceland's rental fleet, especially for peak summer. They sell out weeks in advance. Secure one now.</div>
+
+<div class="grid2" style="margin-top:24px">
+<div>
+  <div class="card">
+    <div class="card-header"><div class="emoji">🏔️</div><div class="card-header-text"><h3>Why Toyota Land Cruiser 7-Seater?</h3><p>The ideal vehicle for your group of 5</p></div></div>
+    <div class="card-body" style="font-size:13px;color:var(--text2)">
+      <ul style="padding-left:16px;line-height:1.9">
+        <li><strong>Seats 7</strong> — your group of 5 travels comfortably with luggage space in back</li>
+        <li><strong>F-road certified</strong> — legally required for Landmannalaugar and Þórsmörk. Regular SUVs are prohibited by law on F-roads.</li>
+        <li><strong>High ground clearance</strong> — handles river crossings and rough gravel roads</li>
+        <li><strong>4WD with locking differential</strong> — the gold standard for Icelandic highlands</li>
+        <li><strong>Climate control & heated seats</strong> — critical for variable Icelandic weather</li>
+        <li><strong>Diesel engine</strong> — better fuel economy on long drives (Ring Road is ~1,300 km)</li>
+        <li><strong>One vehicle = more social, less cost</strong> — vs. 2 SUVs which costs more and separates group</li>
+      </ul>
+      <div class="note warn" style="margin-top:12px"><strong>Age requirement:</strong> Renter for large 4WD vehicles must be 23+ years old. At least one of your 30-year-old adults qualifies as primary renter. Seniors can be listed as additional drivers.</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <div class="card-header"><div class="emoji">⛽</div><div class="card-header-text"><h3>Fuel & Driving Notes</h3><p>What to expect on Icelandic roads</p></div></div>
+    <div class="card-body" style="font-size:13px;color:var(--text2)">
+      <ul style="padding-left:16px;line-height:1.9">
+        <li><strong>Fill up constantly:</strong> Gas stations are sparse on the South Coast. Never let the tank drop below half. N1 stations are the most common network.</li>
+        <li><strong>Diesel only</strong> for Land Cruiser. Look for "Diesel" pump (usually green handle in Iceland).</li>
+        <li><strong>Fuel cost:</strong> Iceland fuel runs ~330 ISK/liter (~$2.40/liter or ~$9/gallon). Budget ~$500–700 total fuel for the trip.</li>
+        <li><strong>F-roads:</strong> F208 to Landmannalaugar is the main one you'll use. Open June–September only. Check <a href="https://www.road.is" style="color:var(--ice2)">road.is</a> daily for F-road conditions.</li>
+        <li><strong>Single-lane bridges:</strong> Iceland has many single-lane bridges — approach slowly, yield to oncoming traffic.</li>
+        <li><strong>Sheep on roads:</strong> Common, especially in summer. Drive cautiously at dusk.</li>
+        <li><strong>New 2026 rule:</strong> As of January 1, 2026, the Icelandic government requires a mandatory Kilometer Tax on vehicles like the Land Cruiser. Factor this into your rental quote.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div>
+  <div class="card">
+    <div class="card-header"><div class="emoji">🏢</div><div class="card-header-text"><h3>Recommended Rental Companies</h3><p>All pick up directly at KEF airport</p></div></div>
+    <div class="card-body">
+      <div class="hotel" style="margin-bottom:10px">
+        <div class="hotel-header">
+          <div><div class="hotel-name">Blue Car Rental</div><div class="hotel-location">KEF Airport + Reykjavik · Toyota Land Cruiser 7-seat 4WD</div></div>
+          <div class="hotel-price">~$180–250<small>/day</small></div>
+        </div>
+        <div class="hotel-tags"><span class="htag rec">⭐ Top Pick</span><span class="htag">Zero deposit</span><span class="htag">24/7 roadside assist</span><span class="htag">F-road certified</span></div>
+        <div class="hotel-note">No credit card deposit held (unique for Iceland). Full insurance available. 9-day rental ~$1,620–2,250 before extras. Book with full insurance (Liability Waiver + Roadside Assistance Waiver) for peace of mind.</div>
+        <div class="booking-box" style="margin-top:10px">
+          <h4>Book Here</h4>
+          <div class="booking-row"><span class="booking-name">Blue Car Rental</span><a href="https://www.bluecarrental.is" class="booking-link" target="_blank">→ bluecarrental.is</a></div>
+        </div>
+      </div>
+
+      <div class="hotel" style="margin-bottom:10px">
+        <div class="hotel-header">
+          <div><div class="hotel-name">Hertz Iceland</div><div class="hotel-location">KEF Airport · Toyota Land Cruiser 7-seat (guaranteed or upgrade)</div></div>
+          <div class="hotel-price">~$200–280<small>/day</small></div>
+        </div>
+        <div class="hotel-tags"><span class="htag">Global brand</span><span class="htag">Hertz Gold members priority</span><span class="htag">F-road certified</span></div>
+        <div class="hotel-note">Higher prices than local companies but reliable international service. Good if travelers have Hertz Gold status. Full insurance recommended. Hertz Iceland is separate from US Hertz for pricing.</div>
+        <div class="booking-box" style="margin-top:10px">
+          <h4>Book Here</h4>
+          <div class="booking-row"><span class="booking-name">Hertz Iceland</span><a href="https://www.hertz.is" class="booking-link" target="_blank">→ hertz.is</a></div>
+        </div>
+      </div>
+
+      <div class="hotel">
+        <div class="hotel-header">
+          <div><div class="hotel-name">Lava Car Rental</div><div class="hotel-location">KEF Airport · Toyota Land Cruiser or similar</div></div>
+          <div class="hotel-price">~$160–220<small>/day</small></div>
+        </div>
+        <div class="hotel-tags"><span class="htag">Budget option</span><span class="htag">Good reviews</span><span class="htag">F-road certified</span></div>
+        <div class="hotel-note">Competitive prices. Smaller local company with good reputation. Call to confirm 7-seat availability for your specific dates.</div>
+        <div class="booking-box" style="margin-top:10px">
+          <h4>Book Here</h4>
+          <div class="booking-row"><span class="booking-name">Lava Car Rental</span><a href="https://www.lavacarrental.is" class="booking-link" target="_blank">→ lavacarrental.is</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <div class="card-header"><div class="emoji">🛡️</div><div class="card-header-text"><h3>Insurance — What to Get</h3><p>Iceland has unique insurance requirements</p></div></div>
+    <div class="card-body" style="font-size:13px;color:var(--text2)">
+      <ul style="padding-left:16px;line-height:1.9">
+        <li><strong>CDW (Collision Damage Waiver):</strong> Usually included or cheap add-on. Reduces your liability for vehicle damage to zero.</li>
+        <li><strong>SAAP (Sand & Ash Protection):</strong> Mandatory in Iceland. Wind-blown sand and volcanic ash can damage paintwork — this is a real risk.</li>
+        <li><strong>GP (Gravel Protection):</strong> Recommended for F-road driving. Protects windshield and paint from gravel impacts.</li>
+        <li><strong>Super CDW:</strong> Eliminates any deductible on CDW. Worth it for peace of mind.</li>
+        <li><strong>Roadside Assistance:</strong> Important — if you get stuck on an F-road, towing costs can be enormous without it.</li>
+      </ul>
+      <div class="note warn" style="margin-top:8px"><strong>Your credit card may cover CDW:</strong> Chase Sapphire Preferred/Reserve and Amex Platinum offer auto rental CDW coverage as a card benefit. Check your specific card terms before buying duplicate coverage from the rental company.</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <div class="card-header"><div class="emoji">📱</div><div class="card-header-text"><h3>Essential Apps & Tools</h3><p>Download before you leave home</p></div></div>
+    <div class="card-body">
+      <table class="cost-table">
+        <tr><td>road.is</td><td>F-road status & closures</td></tr>
+        <tr><td>Vedur.is app</td><td>Iceland Met Office weather</td></tr>
+        <tr><td>112 Iceland</td><td>Emergency safety app (mandatory)</td></tr>
+        <tr><td>Maps.me</td><td>Offline maps for remote areas</td></tr>
+        <tr><td>Google Maps</td><td>Online navigation (works with Iceland SIM)</td></tr>
+        <tr><td>Guide to Iceland</td><td>Bookings, tips, conditions</td></tr>
+      </table>
+      <div class="note info" style="margin-top:8px"><strong>SIM card:</strong> Buy an Icelandic SIM at KEF airport (Síminn or Nova) for ~$15–20. Coverage is excellent on Ring Road and decent in Highlands. One SIM shared via mobile hotspot works for all 5 travelers.</div>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- ==================== ITINERARY ==================== -->
+<div id="tab-iceland-itinerary" class="tab-section">
+<div class="wrap">
+<div class="page-title">
+  <div class="eyebrow">Full Day-by-Day Plan</div>
+  <h2>10-Night Iceland Itinerary</h2>
+  <p>May 22 – June 1 · Relaxed pace with buffer time · Key decisions called out clearly</p>
+</div>
+
+<div class="grid-main">
+<div>
+<div class="timeline">
+  <div class="tl-item">
+    <div class="tl-day">
+      <div class="tl-day-header"><span class="tl-date">FRI MAY 22</span><span class="tl-title">✈ Depart EWR → Reykjavik (overnight)</span><span class="tl-drive">~7 PM departure</span></div>
+      <div class="tl-desc">Head to EWR. Evening flight to Keflavík, arriving ~6–7 AM local time Saturday. It's a short flight (~5h 40m) — use the time to review itinerary notes and sleep if possible. Tip: don't eat a heavy airport meal; Icelandair's economy food options are limited and pricey.</div>
+      <div class="tl-highlights"><span class="th">Icelandair FI622 or United UA138</span><span class="th">Evening EWR departure</span></div>
+    </div>
+  </div>
+
+  <div class="tl-item highlight">
+    <div class="tl-day">
+      <div class="tl-day-header"><span class="tl-date">SAT MAY 23</span><span class="tl-title">🛬 Arrive KEF · Pick Up Car · Golden Circle</span><span class="tl-drive">~3 hrs driving</span></div>
+      <div class="tl-desc">Pick up Land Cruiser at KEF (rental desk is inside arrivals, short shuttle for some companies). Drive to the Golden Circle — this route is excellent for a jet-lagged first day as stops are close together and easy. <br><br><strong>Þingvellir National Park (UNESCO):</strong> Walk between the North American and Eurasian tectonic plates — the rift valley is literally widening 2cm per year. Flat, paved boardwalks. 1.5 hrs.<br><strong>Geysir geothermal area:</strong> Strokkur geyser erupts every ~7 minutes, shooting 20–30m of boiling water. Flat gravel paths, accessible for all. 1 hr.<br><strong>Gullfoss waterfall:</strong> The "Golden Falls" — two-tiered cascade of glacial water. Path down to the lower viewpoint has some steps but is manageable. 1 hr.</div>
+      <div class="tl-highlights"><span class="th">Þingvellir UNESCO</span><span class="th">Geysir erupts every 7 min</span><span class="th">Gullfoss waterfall</span><span class="th">Night: Reykjavik</span></div>
+    </div>
+  </div>
+
+  <div class="tl-item">
+    <div class="tl-day">
+      <div class="tl-day-header"><span class="tl-date">SUN MAY 24</span><span class="tl-title">🌊 Reykjavik City Day</span><span class="tl-drive">City only</span></div>
+      <div class="tl-desc">A slower day to recover from travel and explore the capital.<br><br><strong>Hallgrímskirkja Church:</strong> Take the elevator to the top for panoramic views of Reykjavik. 30 min.<br><strong>National Museum of Iceland:</strong> Excellent coverage of Norse settlement, Viking age, and medieval Iceland. 2–3 hrs.<br><strong>Harpa Concert Hall:</strong> Stunning glass façade by Henning Larsen Architects — walk-through interior. 30 min.<br><strong>Laugardalslaug:</strong> The city's main outdoor geothermal pool — a beloved local institution where Reykjavik residents swim year-round. Not touristy, not expensive (~$8/person). Bring swimwear.<br><br><strong>Vegetarian dinner:</strong> Gló Restaurant (multiple Reykjavik locations) — 100% plant-based, popular, excellent.</div>
+      <div class="tl-highlights"><span class="th">Hallgrímskirkja elevator</span><span class="th">National Museum</span><span class="th">Laugardalslaug outdoor pool</span><span class="th">Night: Reykjavik</span></div>
+    </div>
+  </div>
+
+  <div class="tl-item highlight">
+    <div class="tl-day">
+      <div class="tl-day-header"><span class="tl-date">MON MAY 25</span><span class="tl-title">🌋 South Coast: Waterfalls + Black Sand</span><span class="tl-drive">~2.5 hrs Reykjavik→Vík</span></div>
+      <div class="tl-desc"><strong>Memorial Day — US Holiday · Fly home on this, but today is travel day 4.</strong><br><br><strong>Seljalandsfoss:</strong> Walk behind this curtain waterfall — one of Iceland's most unique experiences. Gets you wet; bring rain gear. 45 min.<br><strong>Gljúfrafoss:</strong> Hidden canyon waterfall 5 min from Seljalandsfoss — far fewer crowds. 30 min.<br><strong>Skógafoss:</strong> Massive, powerful waterfall. Hike up the staircase (500+ steps) for top-of-falls views — optional for seniors. 1 hr.<br><strong>Reynisfjara Black Sand Beach:</strong> The most dramatic beach in Iceland. Basalt column formations identical to Giant's Causeway. The Atlantic waves here are dangerously unpredictable — DO NOT turn your back on the ocean. Stay behind the safety zone markers. 1 hr.<br><strong>Dyrhólaey Rock Arch:</strong> Massive basalt arch over the sea. Puffins nest here May–August! Best views from the upper parking area — no strenuous walking required.</div>
+      <div class="tl-highlights"><span class="th">Walk behind Seljalandsfoss</span><span class="th">Reynisfjara basalt columns</span><span class="th">Puffins at Dyrhólaey</span><span class="th">Night: Vík</span></div>
+    </div>
+  </div>
+
+  <div class="tl-item highlight">
+    <div class="tl-day">
+      <div class="tl-day-header"><span class="tl-date">TUE MAY 26</span><span class="tl-title">🧊 Jökulsárlón Glacier Lagoon + Diamond Beach</span><span class="tl-drive">~2.5 hrs Vík→Jökulsárlón</span></div>
+      <div class="tl-desc"><strong>One of the most extraordinary places in Europe.</strong><br><br><strong>Vatnajökull National Park:</strong> Europe's largest glacier. Svartifoss waterfall (hexagonal basalt columns like a pipe organ) — moderate hike, 1.5 hrs.<br><strong>Jökulsárlón Glacier Lagoon:</strong> Icebergs the size of buildings float silently to the sea. An eerie, otherworldly silence. Take the Zodiac or amphibious boat tour (book in advance — see Tours tab). ~1 hr on the water.<br><strong>Diamond Beach:</strong> Just across the road from the lagoon — translucent ice chunks wash up on black sand. Surreal. Completely flat and accessible. 45 min.<br><br>Drive slowly between stops; there's a lot to see on this stretch and no need to rush. The evening light on the glaciers (in late May, the sun is still high at 10 PM) is extraordinary.</div>
+      <div class="tl-highlights"><span class="th">Zodiac boat tour on lagoon</span><span class="th">Diamond Beach icebergs</span><span class="th">Svartifoss waterfall</span><span class="th">Night: Höfn area</span></div>
+    </div>
+  </div>
+
+  <div class="tl-item">
+    <div class="tl-day">
+      <div class="tl-day-header"><span class="tl-date">WED MAY 27</span><span class="tl-title">🌈 Drive to Landmannalaugar (Highlands Entry)</span><span class="tl-drive">~3.5 hrs + F-road</span></div>
+      <div class="tl-desc">Head back west and then north into the Highlands. This is the day where the 4WD becomes essential.<br><br><strong>F208 to Landmannalaugar:</strong> Take the northern approach on F208 — this avoids the river crossings of the southern route. The gravel F-road is bumpy but manageable in your Land Cruiser. Drive slowly and enjoy the increasingly otherworldly landscape.<br><br><strong>Check road conditions:</strong> Confirm F208 is open at road.is before departing. Typically open from mid-May; June 1 is safe.<br><br><strong>Arrive Landmannalaugar:</strong> Check into the mountain hut (Landmannalaugar Mountain Lodge or camping huts). Simple but iconic accommodation. Stock up on food before entering the Highlands — there's a small hut selling hot soup, but bring your own provisions.</div>
+      <div class="tl-highlights"><span class="th">F-road driving (4WD required)</span><span class="th">Highlands entry</span><span class="th">Night: Landmannalaugar huts</span></div>
+    </div>
+  </div>
+
+  <div class="tl-item highlight">
+    <div class="tl-day">
+      <div class="tl-day-header"><span class="tl-date">THU MAY 28</span><span class="tl-title">🌈 Landmannalaugar: Rhyolite Mountains + Hot Springs</span><span class="tl-drive">Day hike</span></div>
+      <div class="tl-desc"><strong>The highlight of the Highlands — one of the most unique places in Europe.</strong><br><br><strong>Brennisteinsalda hike:</strong> 3–4 hour loop over multicolored rhyolite mountains (red, orange, yellow, green, purple from mineral content). Moderate difficulty — seniors can do the lower portion (1–2 hrs) while the 30-year-olds summit. No technical skills required — just hiking boots and layers.<br><br><strong>Natural geothermal hot springs:</strong> A river of naturally heated geothermal water flows through the valley, creating warm pools right in the mountains. Free to use (it's just a natural stream). Bring swimwear. In the evening when most day visitors have left, these springs feel completely solitary and magical.<br><br>Midnight sun photography here is extraordinary — the mountains glow in strange colors at 11 PM.</div>
+      <div class="tl-highlights"><span class="th">Multicolor rhyolite mountains</span><span class="th">Natural hot spring river</span><span class="th">Midnight sun (11 PM)</span><span class="th">Night: Landmannalaugar</span></div>
+    </div>
+  </div>
+
+  <div class="tl-item">
+    <div class="tl-day">
+      <div class="tl-day-header"><span class="tl-date">FRI MAY 29</span><span class="tl-title">🌿 Þórsmörk Valley → Snæfellsnes</span><span class="tl-drive">~4 hrs drive day</span></div>
+      <div class="tl-desc">Exit the Highlands and drive to the Snæfellsnes Peninsula.<br><br><strong>Optional Þórsmörk stop:</strong> If energy allows and roads are open (F249), drive into this dramatic glacier-carved valley. Otherwise, drive the Ring Road back west via Vík.<br><br><strong>Arriving Snæfellsnes:</strong> Check into hotel near Grundarfjörður or Arnarstapi. This peninsula is often called "Iceland in Miniature" — a 90km strip of land with glaciers, lava fields, fishing villages, and the famous Kirkjufell mountain.</div>
+      <div class="tl-highlights"><span class="th">Exit Highlands</span><span class="th">Snæfellsnes Peninsula arrival</span><span class="th">Night: Snæfellsnes</span></div>
+    </div>
+  </div>
+
+  <div class="tl-item highlight">
+    <div class="tl-day">
+      <div class="tl-day-header"><span class="tl-date">SAT MAY 30</span><span class="tl-title">🏔️ Snæfellsnes Full Day</span><span class="tl-drive">Peninsula loop ~120 km</span></div>
+      <div class="tl-desc"><strong>Kirkjufell + Kirkjufellsfoss:</strong> Iceland's most photographed mountain. The waterfall in front of the mountain requires only a 5-min flat walk. Sunrise or sunset here is spectacular. Seniors can enjoy this entirely. The 30-year-olds can hike Kirkjufell itself (steep, 1.5 hrs up).<br><br><strong>Snæfellsjökull Glacier:</strong> Jules Verne's "Journey to the Center of the Earth" used this glacier as its portal. You can drive to the glacier edge and walk on the lava field below (guided glacier walk available for the active members).<br><br><strong>Arnarstapi:</strong> Dramatic basalt rock formations and sea arches. Walk along the cliff path to Hellnar village (3 km, flat, accessible). Café in Hellnar for a warm drink.<br><br><strong>Búðir Black Church:</strong> Tiny, iconic black church in a lava field with a glacier backdrop — one of Iceland's most photographed subjects. Flat, 5-min walk.</div>
+      <div class="tl-highlights"><span class="th">Kirkjufell + waterfall</span><span class="th">Snæfellsjökull glacier</span><span class="th">Arnarstapi sea arches</span><span class="th">Búðir Black Church</span><span class="th">Night: Snæfellsnes</span></div>
+    </div>
+  </div>
+
+  <div class="tl-item">
+    <div class="tl-day">
+      <div class="tl-day-header"><span class="tl-date">SUN MAY 31</span><span class="tl-title">🏛️ Reykjavik → Blue Lagoon → ✈ Depart</span><span class="tl-drive">Return drive ~2 hrs · KEF departure PM</span></div>
+      <div class="tl-desc"><strong>Final day — designed around flight schedule.</strong><br><br><strong>Blue Lagoon (7:00–9:30 AM):</strong> Book the earliest time slot (7 AM). Arrive right when it opens — fewest crowds, most atmospheric in the misty morning light. Comfort package includes silica mud mask + 1 drink. Premium adds bathrobe and second drink. Allow 2–2.5 hours to soak, shower, and change. Exit by 9:45 AM.<br><br><strong>Drive to KEF (9:45–10:15 AM):</strong> 20-minute drive. Return the Land Cruiser at the rental desk (allow 20 min for return process). Check in for flight by 10:15 AM.<br><br><strong>Flight KEF → EWR:</strong> ~11 AM departure (confirm exact time when booking). Arrive Newark afternoon Sunday, home to Chatham by evening. Memorial Day Monday is yours to rest!</div>
+      <div class="tl-highlights"><span class="th">Blue Lagoon (book 7 AM slot)</span><span class="th">Return Land Cruiser at KEF</span><span class="th">Fly home Memorial Day weekend</span></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<div>
+  <div class="s-div"><div class="s-div-inner"><div class="s-label">At a Glance</div></div></div>
+  <div class="card" style="margin-top:12px">
+    <div class="card-body">
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px"><span style="color:var(--text2)">Fri May 22</span><span>Depart EWR ✈</span></div>
+        <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px"><span style="color:var(--text2)">Sat May 23</span><span>Arrive KEF · Golden Circle</span></div>
+        <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px"><span style="color:var(--text2)">Sun May 24</span><span>Reykjavik City</span></div>
+        <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px;color:var(--gold2)"><span style="color:var(--gold)">Mon May 25 🗓</span><span>South Coast (Memorial Day)</span></div>
+        <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px"><span style="color:var(--text2)">Tue May 26</span><span>Glacier Lagoon · Diamond Beach</span></div>
+        <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px"><span style="color:var(--text2)">Wed May 27</span><span>Drive to Highlands (F-road)</span></div>
+        <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px;color:var(--ice2)"><span style="color:var(--ice)">Thu May 28 ⭐</span><span>Landmannalaugar Hike + Hot Spring</span></div>
+        <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px"><span style="color:var(--text2)">Fri May 29</span><span>Exit Highlands → Snæfellsnes</span></div>
+        <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px;color:var(--ice2)"><span style="color:var(--ice)">Sat May 30 ⭐</span><span>Kirkjufell · Glacier · Sea Arches</span></div>
+        <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px;color:var(--ice2)"><span style="color:var(--ice)">Sun May 31 ⭐</span><span>Blue Lagoon → KEF → EWR</span></div>
+        <div style="display:flex;justify-content:space-between;padding:8px 0;font-size:13px;color:var(--gold2)"><span style="color:var(--gold)">Mon Jun 1 🗓</span><span>Home (Memorial Day rest)</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:12px">
+    <div class="card-header"><div class="emoji">🎒</div><div class="card-header-text"><h3>Packing Essentials</h3><p>Iceland-specific list</p></div></div>
+    <div class="card-body" style="font-size:12px;color:var(--text2)">
+      <ul style="padding-left:14px;line-height:1.9">
+        <li><strong>Waterproof jacket</strong> (essential — always)</li>
+        <li><strong>Waterproof pants</strong> (for behind-the-waterfall walk)</li>
+        <li><strong>Hiking boots</strong> (waterproof, ankle support)</li>
+        <li><strong>Thermal base layers</strong> (even in late May, highlands can be cold)</li>
+        <li><strong>Swimwear</strong> (Blue Lagoon, natural hot springs, Laugardalslaug)</li>
+        <li><strong>Flip flops</strong> (for changing rooms)</li>
+        <li><strong>Sleep mask / blackout eye cover</strong> (midnight sun = bright rooms)</li>
+        <li><strong>Sunscreen SPF 50+</strong> (UV is intense at northern latitudes even through clouds)</li>
+        <li><strong>Motion sickness tablets</strong> (F-roads are bumpy — some passengers find them rough)</li>
+        <li><strong>Snacks for the car</strong> (long stretches with no services)</li>
+        <li><strong>Portable power bank</strong> (cameras and phones drain fast)</li>
+        <li><strong>Memory card with plenty of space</strong> (you will shoot hundreds of photos)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- ==================== HOTELS ==================== -->
+<div id="tab-iceland-hotels" class="tab-section">
+<div class="wrap">
+<div class="page-title">
+  <div class="eyebrow">Step 03 — Book Alongside Flights</div>
+  <h2>Accommodation — Night by Night</h2>
+  <p>10 nights · 3 rooms per night (1 for senior couple, 2 for 3 adults) · All have good reviews and are location-strategic. Book immediately — popular properties sell out for June.</p>
+</div>
+<div class="note critical"><strong>📅 Book all hotels now.</strong> Iceland in late May / June is peak season. Hotels near Landmannalaugar, Vík, and Jökulsárlón sell out fastest. Hotels can be refunded if plans change — priority is securing the room.</div>
+
+<div class="hotel-list">
+
+  <div class="hotel">
+    <div class="hotel-header">
+      <div><div class="hotel-name">Nights 1–2: Reykjavik City Center</div><div class="hotel-location">📍 Reykjavik · Walking distance to Hallgrímskirkja, Laugavegur shopping</div></div>
+      <div class="hotel-price">$180–350<small>/night · per room</small></div>
+    </div>
+    <div class="hotel-tags">
+      <span class="htag rec">⭐ Pick: Hótel Borg</span>
+      <span class="htag">Art Deco 1930 hotel</span>
+      <span class="htag veg">Veggie-friendly restaurant</span>
+      <span class="htag acc">Elevator accessible</span>
+    </div>
+    <div class="hotel-note"><strong>Hótel Borg</strong> — Reykjavik's most iconic hotel (1930, Art Deco). Central location on Austurvöllur square. Senior-friendly (elevator, ground floor rooms). Restaurant on site. ~$280–380/room/night.<br><br><strong>Budget alternative: Skuggi Hotel</strong> — 3-star, also central, good reviews, ~$150–200/room/night.<br><br><strong>Boutique alternative: Konsúlinn Guesthouse</strong> — Charming guesthouse 10 min walk from center, very comfortable, ~$120–180/room/night.</div>
+    <div class="booking-box"><h4>Book Options</h4>
+      <div class="booking-row"><span class="booking-name">Hótel Borg (Booking.com)</span><a href="https://www.booking.com/hotel/is/the-borg.html" class="booking-link" target="_blank">→ booking.com</a></div>
+      <div class="booking-row"><span class="booking-name">Compare on Hotels.com</span><a href="https://www.hotels.com/search.do?destination=Reykjavik%2C+Iceland&q-check-in=2026-05-23&q-check-out=2026-05-25&q-rooms=3" class="booking-link" target="_blank">→ hotels.com</a></div>
+    </div>
+  </div>
+
+  <div class="hotel">
+    <div class="hotel-header">
+      <div><div class="hotel-name">Night 3: Vík or nearby South Coast</div><div class="hotel-location">📍 Vík í Mýrdal · Near Reynisfjara black sand beach · 188 km from Reykjavik</div></div>
+      <div class="hotel-price">$180–280<small>/night · per room</small></div>
+    </div>
+    <div class="hotel-tags">
+      <span class="htag rec">⭐ Pick: Hotel Kría</span>
+      <span class="htag">Modern 2018 build</span>
+      <span class="htag">Mountain views</span>
+      <span class="htag acc">Accessible rooms</span>
+    </div>
+    <div class="hotel-note"><strong>Hotel Kría</strong> — Modern, comfortable, right in Vík. On-site restaurant. Mountain views. 3-star, very reliable. ~$200–280/room/night in summer.<br><br><strong>Alternative: Black Beach Suites</strong> — Suites with floor-to-ceiling windows facing the ocean and private kitchenettes. Beautiful but fills up very fast. ~$250–350/room.<br><br><strong>Alternative: Puffin Hotel Vík</strong> — Budget option, comfortable, included breakfast, more affordable.</div>
+    <div class="booking-box"><h4>Book</h4>
+      <div class="booking-row"><span class="booking-name">Hotel Kría</span><a href="https://www.booking.com/hotel/is/kria-vik.html" class="booking-link" target="_blank">→ booking.com</a></div>
+    </div>
+  </div>
+
+  <div class="hotel">
+    <div class="hotel-header">
+      <div><div class="hotel-name">Night 4: Near Jökulsárlón Glacier Lagoon</div><div class="hotel-location">📍 Southeast Iceland · 30 min from glacier lagoon · Most remote night of trip</div></div>
+      <div class="hotel-price">$200–350<small>/night · per room</small></div>
+    </div>
+    <div class="hotel-tags">
+      <span class="htag rec">⭐ Pick: Fosshotel Glacier Lagoon</span>
+      <span class="htag">Right between Skaftafell & Jökulsárlón</span>
+      <span class="htag veg">Restaurant with veggie options</span>
+    </div>
+    <div class="hotel-note"><strong>Fosshotel Glacier Lagoon</strong> — The best-located hotel in this remote area, positioned perfectly between Vatnajökull National Park and the glacier lagoon. Modern rooms, excellent restaurant. The most convenient base for Day 5 activities. ~$280–380/room/night.<br><br><strong>Alternative: Hali Country Hotel</strong> — Family-run, glacier views, on-site restaurant with vegan options. ~$200–280/room/night. Good choice. Book EARLY — fills up completely for summer.<br><br><strong>Note:</strong> This is the most remote hotel stop. There are very few food options outside these hotels. The hotel restaurant IS your dinner. Stock up on snacks in Vík before heading east.</div>
+    <div class="booking-box"><h4>Book</h4>
+      <div class="booking-row"><span class="booking-name">Fosshotel Glacier Lagoon</span><a href="https://www.booking.com/hotel/is/fosshotel-glacier-lagoon.html" class="booking-link" target="_blank">→ booking.com</a></div>
+      <div class="booking-row"><span class="booking-name">Hali Country Hotel</span><a href="https://www.booking.com/hotel/is/hali-country-hotel.html" class="booking-link" target="_blank">→ booking.com</a></div>
+    </div>
+  </div>
+
+  <div class="hotel">
+    <div class="hotel-header">
+      <div><div class="hotel-name">Nights 5–6: Landmannalaugar Highland Huts</div><div class="hotel-location">📍 Interior Highlands · No roads beyond F-208 · Huts only — no hotels in the Highlands proper</div></div>
+      <div class="hotel-price">$60–120<small>/night · per person</small></div>
+    </div>
+    <div class="hotel-tags">
+      <span class="htag rec">⭐ Pick: Landmannalaugar Mountain Huts (FÍ)</span>
+      <span class="htag">Only option in area</span>
+      <span class="htag warn">Books very early — book NOW</span>
+    </div>
+    <div class="hotel-note"><strong>Landmannalaugar Mountain Huts (operated by Ferðafélag Íslands / FÍ):</strong> The only accommodation at Landmannalaugar. Basic dormitory huts with sleeping bag spaces and private rooms. A sleeping bag is required (or rent one). Hot showers available (~$5). Communal kitchen. Very atmospheric and social.<br><br>Private rooms for ~3–4 people available but extremely limited. If private rooms aren't available, the 2 seniors can share a sleeping bag space in a 4-person room (all groups, so effectively semi-private). The hut staff are very accommodating.<br><br><strong>Book directly at:</strong> fi.is (Iceland Touring Association). Phone: +354 568 2533. These huts often sell out by April for summer dates.<br><br><strong>Alternative strategy:</strong> If huts are full, book 2 nights at Hotel Rangá (near Hella) or Hótel Laki (Kirkjubæjarklaustur) and do Landmannalaugar as a long day trip from there (3.5 hr round trip but you gain more comfortable lodging).</div>
+    <div class="booking-box"><h4>Book Huts</h4>
+      <div class="booking-row"><span class="booking-name">FÍ Iceland Touring Association</span><a href="https://www.fi.is/en/huts/landmannalaugar" class="booking-link" target="_blank">→ fi.is</a></div>
+      <div class="booking-row"><span class="booking-name">Hotel Rangá (backup option)</span><a href="https://www.booking.com/hotel/is/ranga.html" class="booking-link" target="_blank">→ booking.com</a></div>
+    </div>
+  </div>
+
+  <div class="hotel">
+    <div class="hotel-header">
+      <div><div class="hotel-name">Nights 7–8: Snæfellsnes Peninsula</div><div class="hotel-location">📍 Near Grundarfjörður or Arnarstapi · Close to Kirkjufell mountain</div></div>
+      <div class="hotel-price">$200–350<small>/night · per room</small></div>
+    </div>
+    <div class="hotel-tags">
+      <span class="htag rec">⭐ Pick: Fosshotel Hellnar</span>
+      <span class="htag">Glacier & ocean views</span>
+      <span class="htag">Near Arnarstapi cliffs</span>
+      <span class="htag acc">Accessible</span>
+    </div>
+    <div class="hotel-note"><strong>Fosshotel Hellnar</strong> — Beautifully located on the south side of the peninsula. Ocean and glacier views. Near the dramatic Arnarstapi–Hellnar cliff walk. Comfortable mid-range hotel. ~$220–300/room/night.<br><br><strong>Alternative: Hótel Búðir</strong> — One of Iceland's most romantic hotels, next to the historic Black Church in a lava field with Snæfellsjökull glacier in view. More expensive (~$350–500/room) but an extraordinary experience. Worth the splurge if budget allows — definitely a dinner destination regardless.<br><br><strong>Budget option: Kirkjufell Guesthouse and Apartments</strong> — Self-catering apartments that sleep 4–6. Good value for the group. Near Kirkjufell mountain. ~$250–350 total per night for a large apartment.</div>
+    <div class="booking-box"><h4>Book</h4>
+      <div class="booking-row"><span class="booking-name">Fosshotel Hellnar</span><a href="https://www.booking.com/hotel/is/fosshotel-hellnar.html" class="booking-link" target="_blank">→ booking.com</a></div>
+      <div class="booking-row"><span class="booking-name">Hótel Búðir (special occasion)</span><a href="https://www.booking.com/hotel/is/budir.html" class="booking-link" target="_blank">→ booking.com</a></div>
+    </div>
+  </div>
+
+  <div class="hotel">
+    <div class="hotel-header">
+      <div><div class="hotel-name">Night 9: Reykjavik (final night)</div><div class="hotel-location">📍 Reykjavik · Last night before Blue Lagoon + departure</div></div>
+      <div class="hotel-price">$160–300<small>/night · per room</small></div>
+    </div>
+    <div class="hotel-tags">
+      <span class="htag">Can repeat Night 1-2 hotel</span>
+      <span class="htag">Or stay near KEF (15 min from Blue Lagoon)</span>
+    </div>
+    <div class="hotel-note"><strong>Option A (convenient):</strong> Return to same Reykjavik hotel (Hótel Borg or similar). Drive to Blue Lagoon morning of Day 11 (1-hr drive from Reykjavik, but Blue Lagoon is right at the airport).<br><br><strong>Option B (airport-strategic):</strong> Stay at a hotel near Keflavík Airport the final night — saves an hour of driving on departure day and you're very close to Blue Lagoon (20 min). Try <strong>Keflavík Airport Hotel</strong> or <strong>The Alex Reykjavik Hotel</strong> (Reykjanesbaer area). This is actually the smarter move — the Reykjavík hotels add an hour of morning driving you don't need.</div>
+    <div class="booking-box"><h4>Book</h4>
+      <div class="booking-row"><span class="booking-name">Hotels near KEF Airport</span><a href="https://www.booking.com/searchresults.html?dest_type=city&dest_id=-3153463&checkin=2026-05-30&checkout=2026-05-31&group_adults=2&no_rooms=1" class="booking-link" target="_blank">→ booking.com (Keflavik area)</a></div>
+    </div>
+  </div>
+
+</div>
+
+<div class="card" style="margin-top:24px">
+  <div class="card-header"><div class="emoji">💰</div><div class="card-header-text"><h3>Hotel Cost Summary</h3><p>3 rooms × 9 nights</p></div></div>
+  <div class="card-body">
+    <table class="cost-table">
+      <tr><td>Reykjavik (2 nights × 3 rooms, ~$230/room)</td><td>$1,380</td></tr>
+      <tr><td>Vík South Coast (1 night × 3 rooms, ~$240/room)</td><td>$720</td></tr>
+      <tr><td>Jökulsárlón area (1 night × 3 rooms, ~$300/room)</td><td>$900</td></tr>
+      <tr><td>Landmannalaugar huts (2 nights × 5 people, ~$80/person)</td><td>$800</td></tr>
+      <tr><td>Snæfellsnes (2 nights × 3 rooms, ~$260/room)</td><td>$1,560</td></tr>
+      <tr><td>Near KEF final night (1 night × 3 rooms, ~$200/room)</td><td>$600</td></tr>
+      <tr class="subtotal"><td>Total Hotel (9 nights)</td><td>$5,960</td></tr>
+      <tr><td class="pp">Per person (÷5)</td><td class="pp">~$1,190/person</td></tr>
+    </table>
+  </div>
+</div>
+</div>
+</div>
+
+<!-- ==================== TOURS ==================== -->
+<div id="tab-iceland-tours" class="tab-section">
+<div class="wrap">
+<div class="page-title">
+  <div class="eyebrow">Step 04 — Book 4–8 Weeks Before</div>
+  <h2>Tours, Attractions & Must-Book Experiences</h2>
+  <p>Most of Iceland's driving is self-guided, but these specific experiences need advance booking. Prices are per-person estimates.</p>
+</div>
+
+<div class="note warn"><strong>Booking priority:</strong> Blue Lagoon and Jökulsárlón boat tours sell out the fastest. Book Blue Lagoon as soon as your dates are locked in (even before flights if needed). The glacier lagoon boat tour is next.</div>
+
+<div class="s-div" style="padding-top:24px"><div class="s-div-inner"><div class="s-label">Priority 1 — Book ASAP</div></div></div>
+
+<div style="margin-top:16px">
+  <div class="tour">
+    <div class="tour-header">
+      <div>
+        <div class="tour-name">🌊 Blue Lagoon — Premium Package</div>
+        <div class="tour-meta">
+          <span class="tag tag-gold">Day 11 — May 31 morning</span>
+          <span class="tag tag-blue">Book at bluelagoon.com</span>
+          <span class="tag tag-red">Sells out weeks in advance</span>
+        </div>
+      </div>
+      <div class="tour-price">$113–125 per person<br><small style="color:var(--text3)">Premium package · 5 pax = ~$565–625</small></div>
+    </div>
+    <div class="tour-desc"><strong>What's included in Premium:</strong> Geothermal lagoon access (unlimited duration), silica mud mask, 2 complimentary drinks (swim-up bar), bathrobe use, slippers.<br><br><strong>Why Premium over Comfort?</strong> The bathrobe adds warmth when moving between the water and sauna, which matters even in late May. The extra drink is a nice bonus. Comfort package ($82–103) is fine if budget is tight — the lagoon experience itself is the same.<br><br><strong>Book the 7:00 AM or 7:30 AM time slot</strong> for your departure day — this aligns perfectly with the flight schedule and gives you the quietest, most atmospheric experience before day visitors arrive. Check the official site for exact slot availability for May 31.</div>
+    <div class="booking-box"><h4>Book Here</h4>
+      <div class="booking-row"><span class="booking-name">Official Blue Lagoon — Premium Package</span><a href="https://www.bluelagoon.com/day-visit/the-blue-lagoon" class="booking-link" target="_blank">→ bluelagoon.com</a></div>
+      <div class="booking-row"><span class="booking-name">GetYourGuide (sometimes cheaper)</span><a href="https://www.getyourguide.com/blue-lagoon-reykjavik-l5049/" class="booking-link" target="_blank">→ getyourguide.com</a></div>
+      <div class="booking-note">💡 Book directly at bluelagoon.com for best price guarantee, free cancellation up to 24 hrs before. GetYourGuide can sometimes offer lower dynamic prices — compare both.</div>
+    </div>
+  </div>
+
+  <div class="tour" style="margin-top:12px">
+    <div class="tour-header">
+      <div>
+        <div class="tour-name">🧊 Jökulsárlón Glacier Lagoon — Zodiac Boat Tour</div>
+        <div class="tour-meta">
+          <span class="tag tag-gold">Day 5 — May 26</span>
+          <span class="tag tag-blue">~45 min on the lagoon</span>
+        </div>
+      </div>
+      <div class="tour-price">$65–80 per person<br><small style="color:var(--text3)">5 pax = ~$325–400</small></div>
+    </div>
+    <div class="tour-desc">Zodiac inflatable boat tour takes you within touching distance of massive, cathedral-like icebergs floating in the lagoon. The guide explains the glaciology and climate science. Far more immersive than standing on the shore. Running May–November. The Amphibious Boat Tour (duck boat that goes from land into the water) is also available and slightly cheaper — less intimate but good for seniors who prefer not to step into a low zodiac.</div>
+    <div class="booking-box"><h4>Book</h4>
+      <div class="booking-row"><span class="booking-name">Glacier Lagoon Zodiac Tour</span><a href="https://www.jokulsarlon.is" class="booking-link" target="_blank">→ jokulsarlon.is (official)</a></div>
+      <div class="booking-row"><span class="booking-name">GetYourGuide options</span><a href="https://www.getyourguide.com/jokulsarlon-l4157/" class="booking-link" target="_blank">→ getyourguide.com</a></div>
+    </div>
+  </div>
+</div>
+
+<div class="s-div" style="padding-top:24px"><div class="s-div-inner"><div class="s-label">Priority 2 — Book 4+ Weeks Before</div></div></div>
+
+<div style="margin-top:16px">
+  <div class="grid2">
+    <div class="tour">
+      <div class="tour-header">
+        <div><div class="tour-name">🥾 Landmannalaugar Guided Hike</div>
+        <div class="tour-meta"><span class="tag tag-gold">Day 6 — May 28</span></div></div>
+        <div class="tour-price">$60–80/person</div>
+      </div>
+      <div class="tour-desc">While you can hike Brennisteinsalda unguided (well-marked trails), a local guide adds geology and volcanic history context. Also helpful for seniors deciding how far to go — guide can escort them to a comfortable viewpoint while active members continue to the summit. Book with Reykjavik Excursions or local Highlands operators.</div>
+      <div class="booking-box"><h4>Book</h4><div class="booking-row"><span class="booking-name">Guide to Iceland</span><a href="https://guidetoiceland.is/book-holiday-trips/landmannalaugar" class="booking-link" target="_blank">→ guidetoiceland.is</a></div></div>
+    </div>
+
+    <div class="tour">
+      <div class="tour-header">
+        <div><div class="tour-name">🌋 Glacier Walk — Sólheimajökull</div>
+        <div class="tour-meta"><span class="tag tag-gold">Day 5 — May 26 option</span></div></div>
+        <div class="tour-price">$75–95/person</div>
+      </div>
+      <div class="tour-desc">2–3 hour guided walk on the Sólheimajökull glacier outlet (near Vík). Guide provides crampons and ice axes. Dramatic blue ice and crevasses. Fit seniors can absolutely do this — it's a walking tour, not technical climbing. A profound experience of walking on a living glacier.</div>
+      <div class="booking-box"><h4>Book</h4><div class="booking-row"><span class="booking-name">Arctic Adventures</span><a href="https://adventures.is/glacier-hikes" class="booking-link" target="_blank">→ adventures.is</a></div></div>
+    </div>
+
+    <div class="tour">
+      <div class="tour-header">
+        <div><div class="tour-name">🐋 Whale Watching from Reykjavik</div>
+        <div class="tour-meta"><span class="tag tag-gold">Day 2 — May 24 option</span></div></div>
+        <div class="tour-price">$70–90/person</div>
+      </div>
+      <div class="tour-desc">3-hour boat tour from Reykjavik's Old Harbour. May–June is minke whale season. ~80% sighting rate. Also see puffins (nesting season). Whale Safari and Elding are the two main operators. Book for a mid-morning departure to avoid rough afternoon seas. Bring a windproof layer — it's cold on the water even in late May.</div>
+      <div class="booking-box"><h4>Book</h4><div class="booking-row"><span class="booking-name">Elding Whale Watching</span><a href="https://elding.is" class="booking-link" target="_blank">→ elding.is</a></div></div>
+    </div>
+
+    <div class="tour">
+      <div class="tour-header">
+        <div><div class="tour-name">🌋 Snæfellsjökull Glacier Walk</div>
+        <div class="tour-meta"><span class="tag tag-gold">Day 8 — May 30</span></div></div>
+        <div class="tour-price">$80–110/person</div>
+      </div>
+      <div class="tour-desc">Jules Verne's "Journey to the Center of the Earth" glacier. Guided walk on the summit glacier — crampons provided. Active members (30-year-olds) can summit; seniors can walk the lower lava field and wait at the stunning viewpoint. A bucket-list experience on an active, mysterious glacier.</div>
+      <div class="booking-box"><h4>Book</h4><div class="booking-row"><span class="booking-name">Local Snæfellsnes operators</span><a href="https://guidetoiceland.is/book-holiday-trips/snaefellsjokull-glacier-tour" class="booking-link" target="_blank">→ guidetoiceland.is</a></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="s-div" style="padding-top:24px"><div class="s-div-inner"><div class="s-label">Free / Self-Guided Attractions</div></div></div>
+<div class="grid3" style="margin-top:16px">
+  <div class="card"><div class="card-body"><div style="font-size:20px;margin-bottom:8px">🌀</div><div style="font-weight:600;font-size:13px;margin-bottom:4px">Þingvellir National Park</div><div style="font-size:12px;color:var(--text2)">Free entry. UNESCO World Heritage. Walk the tectonic plate rift. Parking fee ~$5.</div></div></div>
+  <div class="card"><div class="card-body"><div style="font-size:20px;margin-bottom:8px">💥</div><div style="font-weight:600;font-size:13px;margin-bottom:4px">Geysir — Strokkur</div><div style="font-size:12px;color:var(--text2)">Free to view. Erupts every 5–10 min. Parking/visitor center fee ~$5. No booking needed.</div></div></div>
+  <div class="card"><div class="card-body"><div style="font-size:20px;margin-bottom:8px">💦</div><div style="font-weight:600;font-size:13px;margin-bottom:4px">Seljalandsfoss & Skógafoss</div><div style="font-size:12px;color:var(--text2)">Parking fees ~$5–7 each. No booking. Walk behind Seljalandsfoss for free once parked.</div></div></div>
+  <div class="card"><div class="card-body"><div style="font-size:20px;margin-bottom:8px">⬛</div><div style="font-weight:600;font-size:13px;margin-bottom:4px">Reynisfjara Black Beach</div><div style="font-size:12px;color:var(--text2)">Free. Small parking fee. No booking. Arrive early or late to avoid tour bus crowds from Reykjavik.</div></div></div>
+  <div class="card"><div class="card-body"><div style="font-size:20px;margin-bottom:8px">💎</div><div style="font-weight:600;font-size:13px;margin-bottom:4px">Diamond Beach</div><div style="font-size:12px;color:var(--text2)">Free. Right across from Glacier Lagoon. Icebergs on black sand. No booking, no fee. Spectacular sunrise.</div></div></div>
+  <div class="card"><div class="card-body"><div style="font-size:20px;margin-bottom:8px">⛪</div><div style="font-weight:600;font-size:13px;margin-bottom:4px">Hallgrímskirkja Elevator</div><div style="font-size:12px;color:var(--text2)">~$12/person for elevator to tower viewpoint. Easy, fast, great views. No booking needed — just queue.</div></div></div>
+</div>
+
+<div class="card" style="margin-top:24px">
+  <div class="card-header"><div class="emoji">💰</div><div class="card-header-text"><h3>Tours & Attractions Cost Summary</h3><p>5 people</p></div></div>
+  <div class="card-body">
+    <table class="cost-table">
+      <tr><td>Blue Lagoon Premium (5× $120)</td><td>$600</td></tr>
+      <tr><td>Jökulsárlón Zodiac Boat (5× $70)</td><td>$350</td></tr>
+      <tr><td>Whale Watching Reykjavik (5× $80)</td><td>$400</td></tr>
+      <tr><td>Glacier Walk — Sólheimajökull (3× $85)</td><td>$255</td></tr>
+      <tr><td>Snæfellsjökull Glacier (3× $95)</td><td>$285</td></tr>
+      <tr><td>Hallgrímskirkja elevator (5× $12)</td><td>$60</td></tr>
+      <tr><td>National Museum of Iceland (5× $20)</td><td>$100</td></tr>
+      <tr><td>Laugardalslaug pool (5× $8)</td><td>$40</td></tr>
+      <tr><td>Parking fees & misc</td><td>$150</td></tr>
+      <tr class="subtotal"><td>Total Activities</td><td>~$2,240</td></tr>
+    </table>
+  </div>
+</div>
+</div>
+</div>
+
+<!-- ==================== COSTS ==================== -->
+<div id="tab-iceland-costs" class="tab-section">
+<div class="wrap">
+<div class="page-title">
+  <div class="eyebrow">Financial Overview</div>
+  <h2>Complete Iceland Budget · 5 People</h2>
+  <p>Detailed cost breakdown with low/mid/high estimates. All amounts in USD.</p>
+</div>
+<div class="grid2">
+<div>
+  <div class="card">
+    <div class="card-header"><div class="emoji">📊</div><div class="card-header-text"><h3>Full Budget Breakdown</h3></div></div>
+    <div class="card-body">
+      <table class="cost-table">
+        <tr><td style="font-weight:600;color:var(--text)" colspan="2">✈ Flights</td></tr>
+        <tr><td>5× RT tickets (Icelandair economy)</td><td>$2,100–2,750</td></tr>
+        <tr><td>Checked baggage (5 bags × 2 ways)</td><td>$350–600</td></tr>
+        <tr><td style="font-weight:600;color:var(--text)" colspan="2">🚗 Transportation</td></tr>
+        <tr><td>Land Cruiser rental (9 days × $200/day avg)</td><td>$1,800</td></tr>
+        <tr><td>Full insurance package (SAAP, CDW, GP)</td><td>$400–600</td></tr>
+        <tr><td>Fuel (Ring Road ~1,300 km + F-roads)</td><td>$500–700</td></tr>
+        <tr><td>Kilometer tax (new 2026 rule)</td><td>$100–200</td></tr>
+        <tr><td style="font-weight:600;color:var(--text)" colspan="2">🏨 Accommodation</td></tr>
+        <tr><td>Hotels (7 nights × 3 rooms, avg $260)</td><td>$5,460</td></tr>
+        <tr><td>Landmannalaugar huts (2 nights × 5 pax × $85)</td><td>$850</td></tr>
+        <tr><td style="font-weight:600;color:var(--text)" colspan="2">🎯 Activities & Tours</td></tr>
+        <tr><td>Blue Lagoon Premium (5× $120)</td><td>$600</td></tr>
+        <tr><td>Jökulsárlón Zodiac boat (5× $70)</td><td>$350</td></tr>
+        <tr><td>Whale watching (5× $80)</td><td>$400</td></tr>
+        <tr><td>Glacier walks (3× $90 avg)</td><td>$270</td></tr>
+        <tr><td>Other entrance fees, parking</td><td>$300</td></tr>
+        <tr><td style="font-weight:600;color:var(--text)" colspan="2">🍽️ Food</td></tr>
+        <tr><td>Reykjavik restaurants (2 nights, 5 pax)</td><td>$600–900</td></tr>
+        <tr><td>Ring Road hotel restaurants + meals (7 nights)</td><td>$1,400–2,100</td></tr>
+        <tr><td>Grocery store runs (snacks, breakfast items)</td><td>$300–450</td></tr>
+        <tr><td style="font-weight:600;color:var(--text)" colspan="2">📦 Miscellaneous</td></tr>
+        <tr><td>Icelandic SIM card</td><td>$20</td></tr>
+        <tr><td>Tips, souvenirs, pharmacy</td><td>$300–500</td></tr>
+        <tr><td>Travel insurance (comprehensive, 5 pax)</td><td>$500–800</td></tr>
+        <tr class="total"><td>TOTAL ESTIMATE</td><td>$16,600–19,650</td></tr>
+        <tr><td class="pp">Per person</td><td class="pp">~$3,320–3,930/person</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div>
+  <div class="card">
+    <div class="card-header"><div class="emoji">🪙</div><div class="card-header-text"><h3>Money & Payments in Iceland</h3></div></div>
+    <div class="card-body" style="font-size:13px;color:var(--text2)">
+      <ul style="padding-left:16px;line-height:1.9">
+        <li><strong>Currency:</strong> Icelandic Króna (ISK). Current rate: ~1 USD = ~138 ISK.</li>
+        <li><strong>Cash:</strong> Nearly useless in Iceland. Everything from parking to gift shops takes credit cards. Don't bother getting ISK from airport.</li>
+        <li><strong>Credit card:</strong> Visa and Mastercard accepted universally. American Express less so in remote areas. Bring 2 different cards as backup.</li>
+        <li><strong>No foreign transaction fee card recommended:</strong> Chase Sapphire, Capital One Venture, or Schwab Debit for ATMs.</li>
+        <li><strong>ATMs:</strong> Available in Reykjavik and larger towns. Only needed for small tips or market purchases.</li>
+        <li><strong>Food costs:</strong> Iceland is one of Europe's most expensive countries for food. Expect $20–30/person for a casual restaurant meal; $45–70 for dinner at a nice restaurant. Hotel restaurants are the default for countryside nights.</li>
+        <li><strong>Supermarket hack:</strong> Bónus (yellow discount grocery chain) in Reykjavik is the cheapest option. Buy provisions there to offset expensive restaurant meals on the road.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <div class="card-header"><div class="emoji">💡</div><div class="card-header-text"><h3>Money-Saving Tips</h3></div></div>
+    <div class="card-body" style="font-size:13px;color:var(--text2)">
+      <ul style="padding-left:16px;line-height:1.9">
+        <li><strong>Book all accommodation with free cancellation</strong> (standard on Booking.com) so you can re-book if a better deal appears.</li>
+        <li><strong>Get the Blue Lagoon Comfort package</strong> instead of Premium and save $30/person ($150 total) — the lagoon itself is the same.</li>
+        <li><strong>Landmannalaugar huts</strong> save ~$1,000+ vs. a countryside hotel for 2 nights at the remote location.</li>
+        <li><strong>Breakfast at the hotel</strong> is often included or cheap — use it. The biggest savings are on not eating out for every meal.</li>
+        <li><strong>Fly on a Tuesday or Wednesday</strong> — slightly cheaper fares than weekend departures. May 22 is a Friday, which may be pricier. If flexibility exists, consider May 20 (Wednesday) departure — still in Window A range.</li>
+        <li><strong>Icelandair Stopover program:</strong> If any traveler wants to continue to Europe after Iceland rather than return to EWR, Icelandair's Stopover feature allows a free 1–7 day stop in Reykjavik when flying to/from Europe — not applicable here but good for future reference.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <div class="card-header"><div class="emoji">🛡️</div><div class="card-header-text"><h3>Travel Insurance Recommendation</h3></div></div>
+    <div class="card-body" style="font-size:13px;color:var(--text2)">
+      <p>Get comprehensive travel insurance for all 5 travelers. Iceland-specific considerations:</p>
+      <ul style="padding-left:16px;margin-top:8px;line-height:1.9">
+        <li><strong>Volcanic disruption coverage:</strong> If an eruption closes the Blue Lagoon or F-roads, trip interruption coverage may reimburse non-refundable bookings.</li>
+        <li><strong>Medical evacuation:</strong> Highland rescue operations in Iceland are expensive. Medical evacuation coverage should be at least $100,000.</li>
+        <li><strong>Senior medical:</strong> Ensure the 67-year-olds' plan covers pre-existing conditions and any cardiac events (altitude is low in Iceland, so risk is lower than Peru — but still, coverage is important).</li>
+      </ul>
+      <div class="booking-box" style="margin-top:10px"><h4>Get Quotes</h4>
+        <div class="booking-row"><span class="booking-name">Allianz Travel Insurance</span><a href="https://www.allianztravelinsurance.com" class="booking-link" target="_blank">→ allianztravelinsurance.com</a></div>
+        <div class="booking-row"><span class="booking-name">World Nomads</span><a href="https://www.worldnomads.com" class="booking-link" target="_blank">→ worldnomads.com</a></div>
+        <div class="booking-row"><span class="booking-name">InsureMyTrip (compare multiple)</span><a href="https://www.insuremytrip.com" class="booking-link" target="_blank">→ insuremytrip.com</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- ==================== JAPAN ==================== -->
+<div id="tab-japan" class="tab-section">
+<div class="wrap">
+<div class="page-title">
+  <div class="eyebrow">Trip 02 of 02 · Late 2026</div>
+  <h2>Japan + Taiwan: Extended Family Journey</h2>
+  <p>Tentative: Late October – November 2026 (Window E or beyond) · 3+ weeks combining Tokyo, Hokkaido, and Taiwan with relatives</p>
+</div>
+
+<div class="advisory warn">
+  <div class="advisory-icon">🛂</div>
+  <div class="advisory-body"><strong>Japan Tourist Visa (reinstated 2025):</strong> US citizens now need a Japan Tourist Visa, obtained through the Japanese Consulate in New York. Apply 4–6 weeks in advance. Required documents: valid passport, application form, 1 photo, itinerary, proof of accommodation, return ticket. Fee: ~$26/person. Processing: 3–5 business days. All 5 travelers will need one. Start this process no later than early September 2026 for an October trip.<br><br><a href="https://www.ny.us.emb-japan.go.jp/itpr_en/visa.html" style="color:var(--ice2)">→ Japanese Consulate NYC visa page</a></div>
+</div>
+
+<!-- POKEPARK KANTO -->
+<div class="jp-card" style="margin-top:24px">
+  <div class="jp-card-header">
+    <div class="jp-icon pokemon">🎮</div>
+    <div><div class="jp-card-title">PokéPark KANTO — World's First Permanent Pokémon Theme Park</div><div class="jp-card-sub">Opened February 5, 2026 · Yomiuriland, Tama Hills, Tokyo · 26,000 m² outdoor park</div></div>
+  </div>
+  <div class="grid2">
+    <div>
+      <div style="margin-bottom:16px">
+        <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--text3);margin-bottom:6px">What it is</div>
+        <p style="font-size:13px;color:var(--text2);line-height:1.6">The world's first-ever permanent outdoor Pokémon theme park, built within Yomiuriland amusement park in western Tokyo. Split into two zones: <strong>Pokémon Forest</strong> (nearly 500-meter walkable wilderness with 600+ life-sized Pokémon statues in natural settings) and <strong>Sedge Town</strong> (town hub with Pokémon Center, Gym, Trainer's Market, two themed rides, and meet-and-greet parades).</p>
+      </div>
+      <div style="margin-bottom:16px">
+        <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--text3);margin-bottom:6px">Getting There</div>
+        <p style="font-size:13px;color:var(--text2);line-height:1.6">From central Tokyo: Keio Line from Shinjuku to <strong>Keio Yomiuriland Station</strong> (~25 min, ~¥370). Then take the <strong>Sky Shuttle gondola</strong> (¥300 one-way) up the hill to the park entrance — the gondola itself is a scenic experience. Total: ~35 min from Shinjuku.</p>
+      </div>
+      <div>
+        <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--text3);margin-bottom:6px">Ticket Types (2026)</div>
+        <div class="pp-strip">
+          <div class="pp-item"><div class="pp-label">Trainer's Pass</div><div class="pp-val">¥7,900</div><div class="pp-note">~$52 · Forest + Sedge Town</div></div>
+          <div class="pp-item"><div class="pp-label">Ace Trainer's Pass</div><div class="pp-val">¥14,000</div><div class="pp-note">~$93 · Includes priority + meet-greet</div></div>
+          <div class="pp-item"><div class="pp-label">Town Pass (summer)</div><div class="pp-val">¥4,700–5,500</div><div class="pp-note">~$31–36 · Sedge Town only</div></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="note tip"><strong>Booking tip:</strong> PokéPark KANTO uses a ticket system that can sell out — especially the Pokémon Forest (timed entry). Tickets are sold directly on the official international site at <a href="https://www.pokepark-kanto.co.jp" style="color:var(--ice2)">pokepark-kanto.co.jp</a> without needing Japanese phone/membership. Book 2–4 weeks in advance for peak season.</div>
+      <div style="margin-top:16px">
+        <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--text3);margin-bottom:6px">What to Expect</div>
+        <ul style="font-size:13px;color:var(--text2);line-height:1.9;padding-left:16px">
+          <li><strong>Pokémon Forest:</strong> 500m walk through hilly terrain, discovering 600+ life-sized Pokémon. Immersive and beautiful.</li>
+          <li><strong>Sedge Gym:</strong> Live gym show performances — genuinely entertaining for both kids and adults</li>
+          <li><strong>Trainer's Market:</strong> Exclusive park merch unavailable anywhere else (hats, pins, plushies)</li>
+          <li><strong>Pokémon Center:</strong> "Heal" your Pokémon in real life for free — a charming interactive experience</li>
+          <li><strong>Rides:</strong> Pika Pika Paradise (flying Pikachu, ¥1,200) + Vee Vee Voyage carousel</li>
+          <li><strong>Food & drinks:</strong> Themed Pokémon food, snacks, and drinks throughout the park</li>
+        </ul>
+      </div>
+      <div class="booking-box" style="margin-top:12px"><h4>Book Tickets</h4>
+        <div class="booking-row"><span class="booking-name">Official International Site</span><a href="https://www.pokepark-kanto.co.jp" class="booking-link" target="_blank">→ pokepark-kanto.co.jp</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ITOYA -->
+<div class="jp-card">
+  <div class="jp-card-header">
+    <div class="jp-icon stationery">✒️</div>
+    <div><div class="jp-card-title">Ginza Itoya — Japan's Greatest Stationery Store</div><div class="jp-card-sub">Founded 1904 · 12 floors · 2-7-15 Ginza, Chuo-ku, Tokyo · 100+ years of stationery excellence</div></div>
+  </div>
+  <div class="grid2">
+    <div>
+      <div style="margin-bottom:16px">
+        <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--text3);margin-bottom:6px">Floor by Floor Guide</div>
+        <div style="font-size:13px;color:var(--text2);line-height:1.7">
+          <div style="display:grid;grid-template-columns:40px 1fr;gap:6px;margin-bottom:4px"><strong style="color:var(--gold2)">B1-1F</strong><span>Souvenirs, postcards, popular products. Drink bar on ground floor (fresh lemonade!). Start here for gift shopping.</span></div>
+          <div style="display:grid;grid-template-columns:40px 1fr;gap:6px;margin-bottom:4px"><strong style="color:var(--gold2)">2F</strong><span>"Write & Post" floor — beautiful writing paper, envelopes, glass pens. Borrow a pen and write a postcard at the window table, then mail it from the real mailbox on this floor. Magical.</span></div>
+          <div style="display:grid;grid-template-columns:40px 1fr;gap:6px;margin-bottom:4px"><strong style="color:var(--gold2)">3F</strong><span>1,200 types of writing instruments. Fountain pens (domestic and international), all testable. Lacquer pens inlaid with gold. Pen care room for fountain pen maintenance.</span></div>
+          <div style="display:grid;grid-template-columns:40px 1fr;gap:6px;margin-bottom:4px"><strong style="color:var(--gold2)">4F</strong><span>Planners, diaries, memo pads. Paradise for bullet journal enthusiasts. Note Couture corner: design your own custom notebook (size, cover, binding, paper).</span></div>
+          <div style="display:grid;grid-template-columns:40px 1fr;gap:6px;margin-bottom:4px"><strong style="color:var(--gold2)">5F</strong><span>Travel accessories, bags, leather goods. The CONTRAIL brand (Itoya's travel line).</span></div>
+          <div style="display:grid;grid-template-columns:40px 1fr;gap:6px;margin-bottom:4px"><strong style="color:var(--gold2)">6F</strong><span>Home goods — knives, frames, Japanese household design items.</span></div>
+          <div style="display:grid;grid-template-columns:40px 1fr;gap:6px;margin-bottom:4px"><strong style="color:var(--gold2)">7F</strong><span>Western paper — a wall of paper in every shade and texture imaginable. Heaven for paper lovers.</span></div>
+          <div style="display:grid;grid-template-columns:40px 1fr;gap:6px;margin-bottom:4px"><strong style="color:var(--gold2)">8F</strong><span>Washi paper, wrapping paper, art supplies. Traditional Japanese paper arts.</span></div>
+          <div style="display:grid;grid-template-columns:40px 1fr;gap:6px;margin-bottom:4px"><strong style="color:var(--gold2)">11F</strong><span>Indoor hydroponic lettuce & arugula farm. Tokyo's most unexpected floor.</span></div>
+          <div style="display:grid;grid-template-columns:40px 1fr;gap:6px"><strong style="color:var(--gold2)">12F</strong><span>CAFE Stylo restaurant. Salads made with vegetables grown on floor 11. Beautiful city views. Open until 10 PM. Perfect lunch stop mid-shopping.</span></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="note tip"><strong>Visit strategy:</strong> Plan at least 1.5–2 hours for a group of 5 with varying stationery interest. Split up by floor — the stationery enthusiast(s) can spend extra time on floors 2–3, while others explore the paper rooms (7–8) or have coffee on 12F. Meet on 12F for lunch.</div>
+      <div style="margin-top:16px">
+        <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--text3);margin-bottom:8px">Practical Info</div>
+        <table class="cost-table">
+          <tr><td>Address</td><td>2-7-15 Ginza, Chuo-ku, Tokyo</td></tr>
+          <tr><td>Hours</td><td>Mon–Sat 10 AM–8 PM, Sun 10 AM–7 PM</td></tr>
+          <tr><td>Nearest station</td><td>Ginza Station Exit A13 (2-min walk)</td></tr>
+          <tr><td>Entry</td><td>Free (just browse and buy)</td></tr>
+          <tr><td>Duty-free</td><td>Bring passport — tax refund available for foreign purchases</td></tr>
+          <tr><td>K.Itoya</td><td>Smaller companion store across the street — pens, frames, paints</td></tr>
+        </table>
+      </div>
+      <div class="note info" style="margin-top:12px"><strong>Duty-free tip:</strong> Foreign visitors can claim a tax refund on purchases over ¥5,000. Bring your passport and ask at the duty-free counter on arrival. Saves 10% consumption tax — meaningful on high-end fountain pens.</div>
+    </div>
+  </div>
+</div>
+
+<!-- TOKYO HIGHLIGHTS -->
+<div class="jp-card">
+  <div class="jp-card-header">
+    <div class="jp-icon hokkaido">🗼</div>
+    <div><div class="jp-card-title">Tokyo Highlights — Beyond the Tourist Trail</div><div class="jp-card-sub">Since you've already visited Tokyo, these are the lesser-known experiences worth your time on this trip</div></div>
+  </div>
+  <div class="grid2">
+    <div>
+      <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--text3);margin-bottom:8px">Must-Do (Non-Repeat)</div>
+      <ul style="font-size:13px;color:var(--text2);line-height:1.9;padding-left:16px">
+        <li><strong>teamLab Borderless (reopened 2024 in Azabudai Hills):</strong> World's most visited digital art museum. Completely immersive, walking through art rather than looking at it. Absolutely extraordinary for all ages. Book in advance. ~¥3,200/person.</li>
+        <li><strong>Yanaka District:</strong> Old Edo neighborhood that survived WWII bombing. Cats, temples, artisan workshops, traditional shotengai shopping street. Completely different from modern Tokyo. Free to explore.</li>
+        <li><strong>Nakameguro at dusk:</strong> Canal lined with Japanese zelkova trees, independent boutiques and cafés. In late October/November, fall foliage reflects on the water. One of Tokyo's most photogenic walks.</li>
+        <li><strong>Tsukiji Outer Market (morning):</strong> Even after the inner market moved, the outer market is still the best place for fresh seafood breakfast and Japanese kitchen goods.</li>
+        <li><strong>Ghibli Museum (Mitaka):</strong> If Pokémon is for the young adults, Studio Ghibli is a parallel pilgrimage. Tickets only available through the Ghibli Museum official site — lottery system, book months in advance. ~¥1,000/person.</li>
+      </ul>
+    </div>
+    <div>
+      <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--text3);margin-bottom:8px">Vegetarian Tokyo</div>
+      <div class="veg-box">
+        <p>Tokyo has improved dramatically for plant-based eating. Best neighborhoods: <strong>Shimokitazawa</strong> (indie cafés, many vegan options), <strong>Nakameguro</strong> (upscale veggie restaurants), <strong>Shibuya</strong> (T's TanTan ramen — fully vegan ramen in the station itself). Shōjin ryōri (Buddhist temple cuisine) restaurants in Yanaka and Ueno serve extraordinary multi-course fully vegan meals. Seek out "精進料理" (shōjin ryōri) for the finest Japanese vegetarian experience.</p>
+      </div>
+      <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--text3);margin-bottom:8px;margin-top:16px">Tokyo Day Count</div>
+      <p style="font-size:13px;color:var(--text2);line-height:1.6">Plan 3–4 days in Tokyo to cover PokéPark Kanto, Itoya, teamLab Borderless, and neighborhood wandering without feeling rushed. Then transit to Hokkaido by flight (~1.5 hrs) or Shinkansen + Hokuto limited express (8 hrs, scenic).</p>
+    </div>
+  </div>
+</div>
+
+<!-- HOKKAIDO -->
+<div class="jp-card">
+  <div class="jp-card-header">
+    <div class="jp-icon hokkaido">❄️</div>
+    <div><div class="jp-card-title">Hokkaido — Japan's Northern Wilderness</div><div class="jp-card-sub">Entirely different from your Kyoto/Tokyo trip · Best in October (fall foliage) or late November (first snow)</div></div>
+  </div>
+  <div class="grid2">
+    <div>
+      <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--text3);margin-bottom:8px">Hokkaido Overview</div>
+      <p style="font-size:13px;color:var(--text2);line-height:1.6;margin-bottom:12px">Hokkaido is Japan's northernmost main island — vast, sparsely populated, wild. Think the contrast between New York City and Montana. The food is extraordinary (Sapporo miso ramen, fresh seafood, dairy products, corn). The nature is spectacular. The crowds are a fraction of Kyoto/Tokyo.</p>
+      <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--text3);margin-bottom:8px">Key Destinations</div>
+      <ul style="font-size:13px;color:var(--text2);line-height:1.9;padding-left:16px">
+        <li><strong>Sapporo:</strong> Hokkaido's capital. Sapporo Ramen Museum (best ramen in Japan), Hokkaido University campus (stunning silver birch trees in fall), Susukino night district.</li>
+        <li><strong>Noboribetsu:</strong> Jigokudani "Hell Valley" — sulfurous volcanic steam vents and bubbling mud in a dramatic crater. Excellent onsen (hot spring) hotel town. Best onsen experience in Japan outside of Kinosaki.</li>
+        <li><strong>Lake Tōya:</strong> Circular caldera lake. Volcano erupted in 2000 — the geologically recent lava landscape is eerie and stunning. Ropeway up Mt. Usu.</li>
+        <li><strong>Otaru:</strong> Port city with Venetian-style canals, famous glassblowing studios, and the freshest sushi in Japan. 40 min from Sapporo. A perfect day trip.</li>
+        <li><strong>Furano/Biei (optional if October):</strong> Rolling hills with patchwork farm fields. In October, the fall colors are extraordinary. Lavender fields are a summer thing but the autumn here rivals Kyoto.</li>
+      </ul>
+    </div>
+    <div>
+      <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--text3);margin-bottom:8px">Getting Around Hokkaido</div>
+      <div class="note info"><strong>JR Pass:</strong> A 14-day or 21-day Japan Rail Pass covers most train travel including the Shinkansen from Tokyo to Shin-Hakodate-Hokuto, then express trains in Hokkaido. Buy before leaving the US — significantly cheaper than buying in Japan. At ~$450/person for 14 days, it pays off quickly for this itinerary.</div>
+      <div style="margin-top:12px;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--text3);margin-bottom:8px">Vegetarian Hokkaido</div>
+      <div class="veg-box">
+        <p>Hokkaido is challenging for vegetarians but manageable. Sapporo has a growing plant-based café scene. The dairy-based cuisine is excellent for vegetarians (but not vegans). Corn ramen, miso soup, and potato dishes are naturally vegetarian. In Noboribetsu, ryokan kaiseki meals are often mostly vegetarian by default (Japanese cuisine emphasizes vegetables, tofu, and rice). Call ahead to Japanese ryokan and request "niku nashi, sakana nashi" (no meat, no fish).</p>
+      </div>
+      <div style="margin-top:12px;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--text3);margin-bottom:8px">Senior Notes</div>
+      <p style="font-size:13px;color:var(--text2);line-height:1.6">Japan is the gold standard for senior travel globally. Ryokan (traditional inn) stays are perfect — heated rooms, futon on floor (or bed), private onsen bath, multi-course dinner brought to your room. The 67-year-olds will love this. Noboribetsu specifically is a rest-and-recuperate stop with essentially zero walking demands.</p>
+    </div>
+  </div>
+</div>
+
+<!-- TAIWAN -->
+<div class="jp-card">
+  <div class="jp-card-header">
+    <div class="jp-icon taiwan">🇹🇼</div>
+    <div><div class="jp-card-title">Taiwan — Family Coordination (No Planning Needed)</div><div class="jp-card-sub">Relatives & friends in Taiwan will guide this part · Noted for completeness</div></div>
+  </div>
+  <div style="font-size:13px;color:var(--text2);line-height:1.7">
+    <p>As you mentioned, the Taiwan portion of the trip is being coordinated with local relatives and friends — no detailed planning needed from this guide. A few practical notes for the Japan→Taiwan transition:</p>
+    <ul style="padding-left:16px;margin-top:8px;line-height:1.9">
+      <li><strong>Flights Tokyo→Taipei:</strong> Very frequent, ~3.5 hrs. China Airlines, EVA Air, Japan Airlines, ANA all fly this route. Flights run daily and are typically ~$200–350/person RT. Book open-jaw (fly into Tokyo, depart from Taipei to EWR) for convenience.</li>
+      <li><strong>Taipei Songshan (TSA) or Taoyuan (TPE):</strong> Songshan is closer to central Taipei for domestic connections; Taoyuan is the international airport. Relatives will know which is best.</li>
+      <li><strong>Taiwan visa:</strong> US citizens get 90 days visa-free in Taiwan. No pre-approval needed.</li>
+      <li><strong>Mandarin advantage:</strong> All 5 travelers speak Mandarin — Taiwan will feel effortless. Traditional Chinese characters are used here (vs. Simplified in mainland China), but spoken Mandarin is identical.</li>
+      <li><strong>Return from Taiwan to EWR:</strong> EVA Air flies direct Taipei (TPE)→Newark (EWR) — one of the best long-haul airlines in the world. ~$700–1,200/person economy RT. The "Hello Kitty" planes are a fun bonus. Book this return leg well in advance.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- JAPAN TENTATIVE SCHEDULE -->
+<div class="jp-card">
+  <div class="jp-card-header">
+    <div class="jp-icon pokemon">🗓</div>
+    <div><div class="jp-card-title">Tentative Japan + Taiwan Schedule</div><div class="jp-card-sub">~3–4 weeks late October / November 2026 · Coordinate with Taiwan relatives for exact dates</div></div>
+  </div>
+  <div class="window-strip">
+    <div class="wcard">
+      <div class="wcard-label">Week 1</div>
+      <div class="wcard-dates">Tokyo</div>
+      <div class="wcard-pto">3–4 days · PokéPark, Itoya, teamLab, Yanaka, Nakameguro</div>
+    </div>
+    <div class="wcard">
+      <div class="wcard-label">Week 1–2</div>
+      <div class="wcard-dates">Nikko</div>
+      <div class="wcard-pto">1–2 days · UNESCO shrine complex · 2 hrs from Tokyo · Fall foliage</div>
+    </div>
+    <div class="wcard best">
+      <div class="wcard-label">Week 2</div>
+      <div class="wcard-dates">Hokkaido</div>
+      <div class="wcard-pto">5–6 days · Sapporo → Noboribetsu → Lake Tōya → Otaru</div>
+      <div class="wcard-best">⭐ Highlight of Japan leg</div>
+    </div>
+    <div class="wcard">
+      <div class="wcard-label">Week 3–4</div>
+      <div class="wcard-dates">Taiwan</div>
+      <div class="wcard-pto">7–10 days · Coordinated with relatives (Taipei, Jiufen, etc.)</div>
+    </div>
+    <div class="wcard">
+      <div class="wcard-label">Return</div>
+      <div class="wcard-dates">TPE→EWR</div>
+      <div class="wcard-pto">EVA Air direct or via Japan · ~16 hrs</div>
+    </div>
+  </div>
+  <div class="note info"><strong>Colorado 50K consideration:</strong> You're running a 50K ultramarathon September 26, 2026. The Japan trip in late October works perfectly — 4 weeks of recovery before the trip. By late October you'll be fully recovered and ready for adventure. The Hokkaido portion involves only moderate walking, perfect for post-race legs.</div>
+</div>
+
+</div>
+</div>
+
+<!-- ==================== CHECKLIST ==================== -->
+<div id="tab-checklist" class="tab-section">
+<div class="wrap">
+<div class="page-title">
+  <div class="eyebrow">Your Action Plan</div>
+  <h2>Complete Booking Checklist</h2>
+  <p>Organized by urgency. Check items off as you complete them. Red = book today/this week.</p>
+</div>
+
+<div class="grid2">
+<div>
+  <div class="s-div" style="padding-top:0"><div class="s-div-inner">
+    <div class="s-label">🔴 Do This Week — Iceland</div>
+  </div></div>
+
+  <ul class="checklist" style="margin-top:16px">
+    <li class="check-item">
+      <div class="check-box">□</div>
+      <div class="check-content">
+        <div class="check-title">Book Iceland Flights (EWR→KEF) <span class="check-urgency urg-now">NOW</span></div>
+        <div class="check-desc">Icelandair or United, May 22 departure, 5 passengers on same flight. Check both airlines and Google Flights for best price. Budget $420–550/person RT.</div>
+        <a href="https://www.google.com/flights?hl=en#flt=EWR.KEF.2026-05-22*KEF.EWR.2026-05-31;c:USD;e:1;sd:1;t:f" class="check-link" target="_blank">→ Google Flights comparison</a>
+        <a href="https://www.icelandair.com" class="check-link" target="_blank">→ Icelandair.com</a>
+      </div>
+    </li>
+    <li class="check-item">
+      <div class="check-box">□</div>
+      <div class="check-content">
+        <div class="check-title">Reserve Toyota Land Cruiser 7-Seat 4WD <span class="check-urgency urg-now">NOW</span></div>
+        <div class="check-desc">Blue Car Rental, Hertz Iceland, or Lava Car Rental. Request F-road certified Land Cruiser or equivalent 7-seater. Pick up KEF airport May 23. Full insurance package (CDW + SAAP + GP + Roadside). 9 days.</div>
+        <a href="https://www.bluecarrental.is" class="check-link" target="_blank">→ Blue Car Rental (top pick)</a>
+        <a href="https://www.hertz.is" class="check-link" target="_blank">→ Hertz Iceland</a>
+      </div>
+    </li>
+    <li class="check-item">
+      <div class="check-box">□</div>
+      <div class="check-content">
+        <div class="check-title">Book Landmannalaugar Mountain Huts (FÍ) <span class="check-urgency urg-now">NOW</span></div>
+        <div class="check-desc">The FÍ huts at Landmannalaugar are the only accommodation in the Highlands and sell out very early. Book for 2 nights (May 27–29). Request private rooms for seniors if available. If sold out, book Hotel Rangá instead as base for day trip.</div>
+        <a href="https://www.fi.is/en/huts/landmannalaugar" class="check-link" target="_blank">→ FÍ Iceland Huts</a>
+      </div>
+    </li>
+    <li class="check-item">
+      <div class="check-box">□</div>
+      <div class="check-content">
+        <div class="check-title">Book Fosshotel Glacier Lagoon — Night of May 26 <span class="check-urgency urg-now">NOW</span></div>
+        <div class="check-desc">Or Hali Country Hotel — 3 rooms, 1 night. This hotel is the most popular and remote stop and sells out very fast. Book with free cancellation to protect yourself.</div>
+        <a href="https://www.booking.com/hotel/is/fosshotel-glacier-lagoon.html" class="check-link" target="_blank">→ Fosshotel Glacier Lagoon</a>
+      </div>
+    </li>
+    <li class="check-item">
+      <div class="check-box">□</div>
+      <div class="check-content">
+        <div class="check-title">Book Blue Lagoon — Premium Package, May 31, 7:00 AM <span class="check-urgency urg-now">NOW</span></div>
+        <div class="check-desc">Book the earliest available time slot on May 31 (7:00 or 7:30 AM). Premium package for all 5 (~$565–625 total). Check bluelagoon.com and GetYourGuide for price comparison.</div>
+        <a href="https://www.bluelagoon.com/day-visit/the-blue-lagoon" class="check-link" target="_blank">→ bluelagoon.com</a>
+        <a href="https://www.getyourguide.com/blue-lagoon-reykjavik-l5049/" class="check-link" target="_blank">→ GetYourGuide (compare)</a>
+      </div>
+    </li>
+    <li class="check-item">
+      <div class="check-box">□</div>
+      <div class="check-content">
+        <div class="check-title">Book Vík Hotel — Night of May 25 <span class="check-urgency urg-now">NOW</span></div>
+        <div class="check-desc">Hotel Kría or Black Beach Suites — 3 rooms, 1 night. Vík fills up very quickly as the main South Coast hub.</div>
+        <a href="https://www.booking.com/hotel/is/kria-vik.html" class="check-link" target="_blank">→ Hotel Kría</a>
+      </div>
+    </li>
+  </ul>
+
+  <div class="s-div"><div class="s-div-inner">
+    <div class="s-label">🟠 This Month — Iceland (March 2026)</div>
+  </div></div>
+  <ul class="checklist" style="margin-top:16px">
+    <li class="check-item">
+      <div class="check-box">□</div>
+      <div class="check-content">
+        <div class="check-title">Book Reykjavik Hotels (Nights 1–2 and Night 9) <span class="check-urgency urg-soon">This Month</span></div>
+        <div class="check-desc">Hótel Borg or Skuggi Hotel for city center nights. Near-KEF hotel (Keflavik area) for the final night. 3 rooms each night.</div>
+        <a href="https://www.booking.com/hotel/is/the-borg.html" class="check-link" target="_blank">→ Hótel Borg</a>
+      </div>
+    </li>
+    <li class="check-item">
+      <div class="check-box">□</div>
+      <div class="check-content">
+        <div class="check-title">Book Snæfellsnes Hotels (Nights 7–8) <span class="check-urgency urg-soon">This Month</span></div>
+        <div class="check-desc">Fosshotel Hellnar (recommended) or Hótel Búðir (premium experience). 3 rooms for 2 nights.</div>
+        <a href="https://www.booking.com/hotel/is/fosshotel-hellnar.html" class="check-link" target="_blank">→ Fosshotel Hellnar</a>
+      </div>
+    </li>
+    <li class="check-item">
+      <div class="check-box">□</div>
+      <div class="check-content">
+        <div class="check-title">Purchase Travel Insurance for Iceland Trip <span class="check-urgency urg-soon">This Month</span></div>
+        <div class="check-desc">Comprehensive policy for all 5. Must include trip cancellation, medical evacuation ($100K+), volcanic disruption, and senior medical. Compare Allianz, World Nomads, InsureMyTrip.</div>
+        <a href="https://www.insuremytrip.com" class="check-link" target="_blank">→ InsureMyTrip (compare)</a>
+      </div>
+    </li>
+    <li class="check-item">
+      <div class="check-box">□</div>
+      <div class="check-content">
+        <div class="check-title">Book Jökulsárlón Zodiac Boat Tour — May 26 <span class="check-urgency urg-soon">This Month</span></div>
+        <div class="check-desc">Book directly at jokulsarlon.is for the morning of May 26. 5 people. 45-minute Zodiac tour. Amphibious boat also available if Zodiac is full.</div>
+        <a href="https://www.jokulsarlon.is" class="check-link" target="_blank">→ jokulsarlon.is</a>
+      </div>
+    </li>
+    <li class="check-item">
+      <div class="check-box">□</div>
+      <div class="check-content">
+        <div class="check-title">Register All 5 Travelers in STEP Program <span class="check-urgency urg-soon">This Month</span></div>
+        <div class="check-desc">Smart Traveler Enrollment Program at travel.state.gov — free, takes 5 min per person. Enables US Embassy contact in emergencies, automatic safety alerts to your email for Iceland.</div>
+        <a href="https://step.state.gov" class="check-link" target="_blank">→ step.state.gov</a>
+      </div>
+    </li>
+  </ul>
+</div>
+
+<div>
+  <div class="s-div" style="padding-top:0"><div class="s-div-inner">
+    <div class="s-label">🔵 4–6 Weeks Before Iceland (April 2026)</div>
+  </div></div>
+  <ul class="checklist" style="margin-top:16px">
+    <li class="check-item">
+      <div class="check-box">□</div>
+      <div class="check-content">
+        <div class="check-title">Book Whale Watching Tour — Reykjavik, May 24 <span class="check-urgency urg-month">April</span></div>
+        <div class="check-desc">Elding or Whale Safari from Reykjavik Old Harbour. 3 hours, morning departure. 5 people.</div>
+        <a href="https://elding.is" class="check-link" target="_blank">→ Elding Whale Watching</a>
+      </div>
+    </li>
+    <li class="check-item">
+      <div class="check-box">□</div>
+      <div class="check-content">
+        <div class="check-title">Book Glacier Walk — Sólheimajökull (for 3 active adults) <span class="check-urgency urg-month">April</span></div>
+        <div class="check-desc">Arctic Adventures or similar. 2–3 hours on the glacier. Date: May 25 or 26 (flexible). $75–95/person × 3.</div>
+        <a href="https://adventures.is/glacier-hikes" class="check-link" target="_blank">→ adventures.is</a>
+      </div>
+    </li>
+    <li class="check-item">
+      <div class="check-box">□</div>
+      <div class="check-content">
+        <div class="check-title">Download Essential Iceland Apps <span class="check-urgency urg-month">April</span></div>
+        <div class="check-desc">Download to all phones: 112 Iceland (emergency safety, mandatory), road.is app (F-road status), Vedur.is (weather), Maps.me (offline maps — download Iceland map offline). Share a Google Photos album for trip photos.</div>
+      </div>
+    </li>
+    <li class="check-item">
+      <div class="check-box">□</div>
+      <div class="check-content">
+        <div class="check-title">Stock Up on Snacks Before South Coast Drive <span class="check-urgency urg-month">Plan Ahead</span></div>
+        <div class="check-desc">Stop at Bónus (discount grocery) or Krónan in Reykjavik before heading east. Buy: energy bars, fruit, bread, cheese, nuts, water. There are almost no grocery stores between Vík and Höfn (3.5-hr gap).</div>
+      </div>
+    </li>
+  </ul>
+
+  <div class="s-div"><div class="s-div-inner">
+    <div class="s-label">🟢 Japan Trip — Begin Planning (May–June 2026)</div>
+  </div></div>
+  <ul class="checklist" style="margin-top:16px">
+    <li class="check-item">
+      <div class="check-box">□</div>
+      <div class="check-content">
+        <div class="check-title">Coordinate Taiwan Dates with Relatives <span class="check-urgency urg-month">May 2026</span></div>
+        <div class="check-desc">Lock in Taiwan dates first, then build the Japan portion around it. The Taiwan leg anchors the schedule.</div>
+      </div>
+    </li>
+    <li class="check-item">
+      <div class="check-box">□</div>
+      <div class="check-content">
+        <div class="check-title">Book Japan Flights (EWR→NRT + HKD + TPE→EWR) <span class="check-urgency urg-soon">June 2026</span></div>
+        <div class="check-desc">Open-jaw: fly into Tokyo (NRT/HND), depart Taipei (TPE). Internal Japan: Tokyo→Sapporo (CTS) by flight (~1.5 hrs, ANA/JAL) or scenic train. EVA Air or China Airlines for TPE→EWR return.</div>
+        <a href="https://www.google.com/flights" class="check-link" target="_blank">→ Google Flights</a>
+      </div>
+    </li>
+    <li class="check-item">
+      <div class="check-box">□</div>
+      <div class="check-content">
+        <div class="check-title">Apply for Japan Tourist Visa — All 5 Travelers <span class="check-urgency urg-soon">Sep 2026</span></div>
+        <div class="check-desc">Japanese Consulate, 299 Park Ave, New York. Apply ~6 weeks before Japan entry date. Required: passport, application form, photo, itinerary, hotel confirmations, return ticket, bank statement. Fee ~$26/person. Call to schedule appointment.</div>
+        <a href="https://www.ny.us.emb-japan.go.jp/itpr_en/visa.html" class="check-link" target="_blank">→ Japanese Consulate NYC</a>
+      </div>
+    </li>
+    <li class="check-item">
+      <div class="check-box">□</div>
+      <div class="check-content">
+        <div class="check-title">Buy Japan Rail Pass (All 5 People) — Must Buy BEFORE Leaving US <span class="check-urgency urg-soon">Sep 2026</span></div>
+        <div class="check-desc">14-day or 21-day JR Pass covers Shinkansen and most Hokkaido trains. Must be purchased BEFORE entering Japan — cannot be bought in Japan. ~$450/person for 14-day. Buy at JRPass.com or Rail Europe.</div>
+        <a href="https://www.jrpass.com" class="check-link" target="_blank">→ JRPass.com</a>
+      </div>
+    </li>
+    <li class="check-item">
+      <div class="check-box">□</div>
+      <div class="check-content">
+        <div class="check-title">Book PokéPark KANTO Tickets <span class="check-urgency urg-soon">Sep–Oct 2026</span></div>
+        <div class="check-desc">Ace Trainer's Pass recommended for the full experience (¥14,000/person, ~$93). Book via the international ticketing site — no Japanese phone needed. Book 2–4 weeks before visit date. Specify Pokémon Forest entry time slot.</div>
+        <a href="https://www.pokepark-kanto.co.jp" class="check-link" target="_blank">→ pokepark-kanto.co.jp</a>
+      </div>
+    </li>
+    <li class="check-item">
+      <div class="check-box">□</div>
+      <div class="check-content">
+        <div class="check-title">Book teamLab Borderless Tokyo Tickets <span class="check-urgency urg-soon">Sep–Oct 2026</span></div>
+        <div class="check-desc">Re-opened in Azabudai Hills in 2024. ~¥3,200/person. Tickets often sell out — book in advance online at their official site. One of the most extraordinary art experiences in the world.</div>
+        <a href="https://www.teamlab.art/e/borderless-azabudai/" class="check-link" target="_blank">→ teamLab Borderless</a>
+      </div>
+    </li>
+    <li class="check-item">
+      <div class="check-box">□</div>
+      <div class="check-content">
+        <div class="check-title">Book Noboribetsu Ryokan — 2 Nights <span class="check-urgency urg-month">Aug–Sep 2026</span></div>
+        <div class="check-desc">A traditional ryokan in Noboribetsu with private onsen. Dinner and breakfast typically included in room rate. Popular options: Dai-ichi Takimotokan, Noboribetsu Grand Hotel. The onsen experience is the highlight.</div>
+      </div>
+    </li>
+    <li class="check-item">
+      <div class="check-box">□</div>
+      <div class="check-content">
+        <div class="check-title">Get Japan SIM or eSIM (All 5 Phones) <span class="check-urgency urg-pre">Pre-Trip</span></div>
+        <div class="check-desc">IIJmio, Docomo, or Rakuten eSIM — activate before landing. Data is essential for navigation (Google Maps), translation apps, and train schedules. Buy online and activate at home before departure.</div>
+        <a href="https://www.airalo.com/japan" class="check-link" target="_blank">→ Airalo eSIM Japan</a>
+      </div>
+    </li>
+  </ul>
+
+  <div class="s-div"><div class="s-div-inner">
+    <div class="s-label">🔵 Before Every Trip — Universal Prep</div>
+  </div></div>
+  <ul class="checklist" style="margin-top:16px">
+    <li class="check-item">
+      <div class="check-box">□</div>
+      <div class="check-content">
+        <div class="check-title">Check Passport Validity — All 5 <span class="check-urgency urg-soon">This Month</span></div>
+        <div class="check-desc">Passports must be valid for at least 6 months beyond return date. Iceland return June 1 → passports valid through December 1, 2026 minimum. Japan/Taiwan return November+ → valid through May/June 2027 minimum.</div>
+      </div>
+    </li>
+    <li class="check-item">
+      <div class="check-box">□</div>
+      <div class="check-content">
+        <div class="check-title">Travel Medicine Consult (Seniors especially) <span class="check-urgency urg-soon">April 2026</span></div>
+        <div class="check-desc">Iceland: no special vaccines needed. Japan/Taiwan: confirm Hep A and routine vaccines are up to date. For seniors: ensure cardiovascular clearance. Bring all prescription medications with extra supply and a note from your physician.</div>
+      </div>
+    </li>
+    <li class="check-item">
+      <div class="check-box">□</div>
+      <div class="check-content">
+        <div class="check-title">Share Itinerary with Emergency Contact at Home <span class="check-urgency urg-pre">Pre-Trip</span></div>
+        <div class="check-desc">Leave a copy of the itinerary, hotel names, flight numbers, and passport details with a trusted contact at home. Also store digitally in a shared Google Drive folder accessible to all 5 travelers.</div>
+      </div>
+    </li>
+  </ul>
+</div>
+</div>
+</div>
+</div>
+
+<footer style="background:var(--panel);border-top:1px solid var(--border);padding:40px;text-align:center">
+  <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:3px;color:var(--text3);text-transform:uppercase;margin-bottom:12px">Deep Dive Planning Guide · Chatham, NJ Family · March 2026</div>
+  <p style="font-size:12px;color:var(--text3);max-width:700px;margin:0 auto;line-height:1.6">Always verify current travel advisories at <strong style="color:var(--text2)">travel.state.gov</strong> before departure. Prices shown are March 2026 estimates and subject to change. The original 12-destination overview guide is preserved separately.</p>
+</footer>
+
+<script>
+// Tab switching
+function showTab(id){
+  document.querySelectorAll('.tab-section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  event.target.classList.add('active');
+  window.scrollTo(0,0);
+}
+
+// Progress bar
+window.addEventListener('scroll',()=>{
+  const st=document.documentElement.scrollTop;
+  const sh=document.documentElement.scrollHeight-document.documentElement.clientHeight;
+  document.getElementById('pb').style.width=(st/sh*100)+'%';
+});
+
+// Checkbox toggle
+document.querySelectorAll('.check-box').forEach(box=>{
+  box.addEventListener('click',()=>{
+    if(box.textContent==='□'){
+      box.textContent='✓';
+      box.style.background='rgba(63,185,80,.2)';
+      box.style.borderColor='#3fb950';
+      box.style.color='#56d364';
+      box.parentElement.style.opacity='0.6';
+    } else {
+      box.textContent='□';
+      box.style.background='';
+      box.style.borderColor='';
+      box.style.color='';
+      box.parentElement.style.opacity='1';
+    }
+  });
+});
+</script>
+</body>
+</html>
